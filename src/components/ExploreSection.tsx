@@ -8,7 +8,6 @@ type ExploreCard = {
   id: string;
   title: string;
   tagline: string;
-  price: string;
   image: string;
   swatches: { name: string; color: string }[];
   studioTab: "kitchen" | "wardrobe" | "dollhouse" | "living";
@@ -19,7 +18,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "modern",
     title: "Modern",
     tagline: "Crisp lines. Calm.",
-    price: "From ₹8.5L",
     image: "/media/3bhk-sliding-wardrobe-1.jpg",
     swatches: [
       { name: "White PU", color: "#FAF9F7" },
@@ -32,7 +30,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "minimal",
     title: "Minimal",
     tagline: "Quiet, clutter-free living.",
-    price: "From ₹7.8L",
     image: "/media/3bhk-endtoend-kitchen-1.jpg",
     swatches: [
       { name: "Matte Grey", color: "#8A929D" },
@@ -45,7 +42,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "warm-classic",
     title: "Warm Classic",
     tagline: "Timeless wood warmth.",
-    price: "From ₹9.2L",
     image: "/media/study-crockery-kitchen-1.jpg",
     swatches: [
       { name: "Walnut Veneer", color: "#5C4033" },
@@ -58,7 +54,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "contemporary",
     title: "Contemporary",
     tagline: "Bold, balanced contrasts.",
-    price: "From ₹8.9L",
     image: "/media/2bhk-navy-kitchen-1.jpg",
     swatches: [
       { name: "Deep Navy", color: "#1B365D" },
@@ -71,7 +66,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "japandi",
     title: "Japandi",
     tagline: "Natural oak simplicity.",
-    price: "From ₹9.5L",
     image: "/media/classic-living-interior.jpg",
     swatches: [
       { name: "Fluted Oak", color: "#C29B72" },
@@ -84,7 +78,6 @@ const STYLE_CARDS: ExploreCard[] = [
     id: "eclectic",
     title: "Eclectic",
     tagline: "Expressive personal charm.",
-    price: "From ₹8.2L",
     image: "/media/brigade7-spacesaver-1.jpg",
     swatches: [
       { name: "Blush Gloss", color: "#E6B8BE" },
@@ -100,7 +93,6 @@ const ROOM_CARDS: ExploreCard[] = [
     id: "modular-kitchen",
     title: "Modular Kitchen",
     tagline: "Smart, wipe-clean layouts.",
-    price: "From ₹2.8L",
     image: "/media/2bhk-navy-kitchen-1.jpg",
     swatches: [
       { name: "Navy Acrylic", color: "#1B365D" },
@@ -113,7 +105,6 @@ const ROOM_CARDS: ExploreCard[] = [
     id: "wardrobe-study",
     title: "Wardrobe & Study",
     tagline: "Floor-to-ceiling clever storage.",
-    price: "From ₹1.9L",
     image: "/media/study-crockery-kitchen-1.jpg",
     swatches: [
       { name: "Warm Oak", color: "#B58B61" },
@@ -126,7 +117,6 @@ const ROOM_CARDS: ExploreCard[] = [
     id: "living-tv-unit",
     title: "Living & TV Unit",
     tagline: "Warm lighting centerpiece.",
-    price: "From ₹1.6L",
     image: "/media/3bhk-sliding-wardrobe-1.jpg",
     swatches: [
       { name: "Marble Panel", color: "#ECEAE4" },
@@ -139,7 +129,6 @@ const ROOM_CARDS: ExploreCard[] = [
     id: "full-home",
     title: "Full Home",
     tagline: "2, 3 & 4 BHK.",
-    price: "From ₹8.0L",
     image: "/media/modular-kitchen-classic.jpg",
     swatches: [
       { name: "BWP Plywood", color: "#C9A678" },
@@ -237,11 +226,6 @@ export function ExploreSection({
 
               {/* Smooth bottom-only gradient scrim for crisp readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-
-              {/* Top price badge revealed cleanly on hover (always subtle on touch) */}
-              <div className="absolute top-4 right-4 rounded-full border border-white/25 bg-black/45 px-3 py-1 text-[11px] font-bold text-white opacity-90 backdrop-blur-sm transition-all duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-                {card.price}
-              </div>
 
               {/* Bottom content overlay */}
               <div className="absolute right-0 bottom-0 left-0 p-5 sm:p-6">

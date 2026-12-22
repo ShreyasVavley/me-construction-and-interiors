@@ -1,12 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { HardwareWarrantyBar } from "@/components/HardwareWarrantyBar";
-import { LiveCostCalculator } from "@/components/LiveCostCalculator";
 import { MaterialSwatchBar } from "@/components/MaterialSwatchBar";
 
 const ModularKitchen3D = dynamic(
@@ -64,19 +64,6 @@ export function Studio3DView() {
     router.push(`/quote?${qs.toString()}`);
   };
 
-  const handleSendEstimateToQuote = (payload: {
-    label: string;
-    bhk: string;
-    budget: string;
-  }) => {
-    const qs = new URLSearchParams({
-      config: payload.label,
-      bhk: payload.bhk,
-      budget: payload.budget,
-    });
-    router.push(`/quote?${qs.toString()}`);
-  };
-
   return (
     <section className="w-full px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
@@ -93,50 +80,35 @@ export function Studio3DView() {
           </p>
         </div>
 
-        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-          <div className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-[#C5A059]/45 bg-[#FFF9ED] px-4 text-xs font-bold text-[#1B365D]">
-            <span className="text-[10px] font-semibold tracking-wider text-[#8C6239] uppercase">
-              Est. Range
-            </span>
-            <span>
-              {studioTab === "kitchen"
-                ? "₹2.8L – ₹3.6L"
-                : studioTab === "wardrobe"
-                ? "₹1.9L – ₹2.6L"
-                : "₹8L – ₹11L (2BHK) · ₹12L – ₹16L (3BHK)"}
-            </span>
-          </div>
-
-          <div className="no-scrollbar inline-flex w-fit max-w-full flex-nowrap overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
-            {(
-              [
-                ["kitchen", "Modular Kitchen"],
-                ["wardrobe", "Wardrobe & Study"],
-                ["dollhouse", "2BHK / 3BHK Dollhouse"],
-              ] as const
-            ).map(([id, label]) => {
-              const active = studioTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setStudioTab(id)}
-                  className={`relative inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-all ${
-                    active ? "text-white" : "text-[#1B365D]/75 hover:text-[#1B365D]"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="studioPageTab"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#1B365D] shadow-sm"
-                    />
-                  )}
-                  <span className="relative z-10">{label}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="no-scrollbar inline-flex w-fit max-w-full flex-nowrap overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
+          {(
+            [
+              ["kitchen", "Modular Kitchen"],
+              ["wardrobe", "Wardrobe & Study"],
+              ["dollhouse", "2BHK / 3BHK Dollhouse"],
+            ] as const
+          ).map(([id, label]) => {
+            const active = studioTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setStudioTab(id)}
+                className={`relative inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-all ${
+                  active ? "text-white" : "text-[#1B365D]/75 hover:text-[#1B365D]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="studioPageTab"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#1B365D] shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -162,14 +134,28 @@ export function Studio3DView() {
         </AnimatePresence>
       </div>
 
-      <LiveCostCalculator
-        studioTab={studioTab}
-        onSendToQuote={handleSendEstimateToQuote}
-      />
+      <MaterialSwatchBar />
 
       <HardwareWarrantyBar />
 
-      <MaterialSwatchBar />
+      {/* Clean Custom Quote CTA Strip (No Hardcoded Prices) */}
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#1B365D]/12 bg-white p-6 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="font-display text-lg font-bold text-[#1B365D]">
+            Like this layout or finish?
+          </h2>
+          <p className="mt-0.5 text-sm text-[#475569]">
+            Share your floor plan and we&apos;ll send a tailored room-wise quote on WhatsApp.
+          </p>
+        </div>
+        <Link
+          href="/quote"
+          className="group inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#11233E]"
+        >
+          Request a Custom Quote
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
     </section>
   );
 }

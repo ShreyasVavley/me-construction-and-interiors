@@ -332,8 +332,7 @@ export default function DollhouseFloorplan3D({
             ))}
           </div>
           <p className="mt-3 text-[11px] font-medium text-[#475569]">
-            Active layout: <strong className="text-[#1B365D]">{bhk}</strong> (
-            {bhk === "2BHK" ? "Est. ₹8L – ₹11L full home" : "Est. ₹12L – ₹16L full home"})
+            Active layout: <strong className="text-[#1B365D]">{bhk}</strong>
           </p>
         </div>
 

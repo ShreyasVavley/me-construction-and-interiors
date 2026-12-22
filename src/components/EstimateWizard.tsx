@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, animate, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,7 +16,6 @@ import {
   Laptop,
   ShieldCheck,
   Sofa,
-  Sparkles,
   Wrench,
 } from "lucide-react";
 
@@ -59,22 +58,20 @@ const SCOPES: { id: ScopeType; title: string; desc: string; icon: React.Componen
   },
 ];
 
-const SPACES: { id: SpaceId; label: string; icon: React.ComponentType<{ className?: string }>; addLakhs: number }[] = [
-  { id: "kitchen", label: "Modular Kitchen", icon: ChefHat, addLakhs: 2.8 },
-  { id: "bedroom", label: "Bedrooms & Wardrobes", icon: Home, addLakhs: 2.4 },
-  { id: "living", label: "Living & TV Unit", icon: Sofa, addLakhs: 1.5 },
-  { id: "pooja", label: "Pooja Room", icon: Flame, addLakhs: 0.65 },
-  { id: "ceiling", label: "False Ceiling / POP", icon: LampCeiling, addLakhs: 1.2 },
-  { id: "study", label: "Study / Space-Saver", icon: Laptop, addLakhs: 0.9 },
+const SPACES: { id: SpaceId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "kitchen", label: "Modular Kitchen", icon: ChefHat },
+  { id: "bedroom", label: "Bedrooms & Wardrobes", icon: Home },
+  { id: "living", label: "Living & TV Unit", icon: Sofa },
+  { id: "pooja", label: "Pooja Room", icon: Flame },
+  { id: "ceiling", label: "False Ceiling / POP", icon: LampCeiling },
+  { id: "study", label: "Study / Space-Saver", icon: Laptop },
 ];
 
-const BUDGETS = [
-  "₹4 – 7 Lakhs",
-  "₹7 – 10 Lakhs",
-  "₹10 – 15 Lakhs",
-  "₹15 – 20 Lakhs",
-  "₹20 – 30 Lakhs",
-  "₹30 Lakhs+",
+const PROJECT_SCOPES = [
+  "Full Home",
+  "Kitchen Only",
+  "Wardrobes & Storage",
+  "Civil + Interiors",
 ];
 
 const POSSESSION = ["Ready to move", "In 1–3 months", "3–6+ months"];
@@ -90,19 +87,17 @@ function WhatsAppSvg({ className = "h-4 w-4" }: { className?: string }) {
 export function EstimateWizard({
   presetLook,
   presetBhk,
-  presetBudget,
   onClearPreset,
 }: {
   presetLook?: string;
   presetBhk?: string;
-  presetBudget?: string;
   onClearPreset?: () => void;
 }) {
   const [step, setStep] = useState(1); // 1..5
   const [homeType, setHomeType] = useState<HomeType>("3 BHK");
   const [scope, setScope] = useState<ScopeType>("end-to-end");
   const [spaces, setSpaces] = useState<SpaceId[]>(["kitchen", "bedroom", "living"]);
-  const [budget, setBudget] = useState("₹10 – 15 Lakhs");
+  const [projectScope, setProjectScope] = useState("Full Home");
   const [possession, setPossession] = useState("Ready to move");
 
   // Contact info (Step 5)
@@ -112,88 +107,12 @@ export function EstimateWizard({
   const [phoneError, setPhoneError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  // Rolling estimate display on Step 5
-  const [rollingLow, setRollingLow] = useState(0);
-  const [rollingHigh, setRollingHigh] = useState(0);
-  const [isCalculating, setIsCalculating] = useState(false);
-
-  // Sync from 3D Studio / Live Cost Calculator
+  // Sync BHK from 3D Studio if passed via query param
   useEffect(() => {
     if (presetBhk && HOME_TYPES.some((h) => h.id === presetBhk)) {
       setHomeType(presetBhk as HomeType);
     }
-    if (presetBudget) {
-      if (presetBudget.includes("3L")) setBudget("₹4 – 7 Lakhs");
-      else if (presetBudget.includes("6L")) setBudget("₹7 – 10 Lakhs");
-      else if (presetBudget.includes("10L")) setBudget("₹10 – 15 Lakhs");
-      else if (presetBudget.includes("15L")) setBudget("₹15 – 20 Lakhs");
-    }
-  }, [presetBhk, presetBudget]);
-
-  // Credible estimate calculation (Lakhs)
-  const estimateRange = useMemo(() => {
-    if (scope === "construction") {
-      const mult: Record<HomeType, number> = {
-        "1 BHK": 16,
-        "2 BHK": 24,
-        "3 BHK": 36,
-        "4 BHK": 48,
-        "Villa / Duplex": 65,
-      };
-      const base = mult[homeType];
-      return { low: base, high: Math.round(base * 1.24 * 10) / 10 };
-    }
-
-    const roomSum = spaces.reduce((acc, id) => {
-      const item = SPACES.find((s) => s.id === id);
-      return acc + (item ? item.addLakhs : 0);
-    }, 0);
-
-    const bhkMult: Record<HomeType, number> = {
-      "1 BHK": 0.78,
-      "2 BHK": 1.0,
-      "3 BHK": 1.28,
-      "4 BHK": 1.62,
-      "Villa / Duplex": 2.05,
-    };
-
-    const scopeMult: Record<ScopeType, number> = {
-      modular: 0.88,
-      "end-to-end": 1.08,
-      renovation: 1.26,
-      construction: 1.0,
-    };
-
-    const raw = Math.max(2.2, roomSum * bhkMult[homeType] * scopeMult[scope]);
-    return {
-      low: Math.round(raw * 0.92 * 10) / 10,
-      high: Math.round(raw * 1.18 * 10) / 10,
-    };
-  }, [homeType, scope, spaces]);
-
-  // Trigger smooth rolling counter when reaching Step 5
-  useEffect(() => {
-    if (step !== 5) return;
-    setIsCalculating(true);
-    const t = setTimeout(() => setIsCalculating(false), 620);
-
-    const cLow = animate(0, estimateRange.low, {
-      duration: 0.95,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setRollingLow(Math.round(v * 10) / 10),
-    });
-    const cHigh = animate(0, estimateRange.high, {
-      duration: 1.05,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setRollingHigh(Math.round(v * 10) / 10),
-    });
-
-    return () => {
-      clearTimeout(t);
-      cLow.stop();
-      cHigh.stop();
-    };
-  }, [step, estimateRange.low, estimateRange.high]);
+  }, [presetBhk]);
 
   const toggleSpace = (id: SpaceId) => {
     setSpaces((prev) =>
@@ -222,11 +141,11 @@ export function EstimateWizard({
     .filter(Boolean)
     .join(", ");
 
-  const waMessage = `Hi Nagaraj, I'm ${name || "interested"} looking for ${homeType} (${scopeTitle})${
+  const waMessage = `Hi Nagaraj, I'm ${name || "interested"} looking for ${homeType} (${scopeTitle} · ${projectScope})${
     society ? ` at ${society}` : " in Bengaluru"
-  }. Spaces: ${selectedSpaceNames}. Possession: ${possession}. Budget: ${budget}. Estimated range shown: ₹${estimateRange.low}L – ₹${estimateRange.high}L.${
+  }. Spaces: ${selectedSpaceNames}. Possession: ${possession}.${
     presetLook ? ` 3D selection: ${presetLook}.` : ""
-  }`;
+  } Please share a custom room-wise quote.`;
 
   const waUrl = `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(waMessage)}`;
 
@@ -246,8 +165,8 @@ export function EstimateWizard({
               {step === 1 && "Home Type"}
               {step === 2 && "Requirement"}
               {step === 3 && "Interior Spaces"}
-              {step === 4 && "Budget & Timeline"}
-              {step === 5 && "Your Estimate"}
+              {step === 4 && "Scope & Timeline"}
+              {step === 5 && "Request Quote"}
             </span>
           </div>
 
@@ -263,7 +182,6 @@ export function EstimateWizard({
           )}
         </div>
 
-        {/* Continuous Navy Progress Track */}
         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E6E0D6]">
           <motion.div
             animate={{ width: `${progressPct}%` }}
@@ -421,7 +339,7 @@ export function EstimateWizard({
             </motion.div>
           )}
 
-          {/* STEP 3: Select Spaces (Multi-Select Icon Tiles) */}
+          {/* STEP 3: Select Spaces */}
           {step === 3 && (
             <motion.div
               key="step3"
@@ -485,7 +403,7 @@ export function EstimateWizard({
             </motion.div>
           )}
 
-          {/* STEP 4: Budget & Possession Stage */}
+          {/* STEP 4: Project Scope & Possession Timeline */}
           {step === 4 && (
             <motion.div
               key="step4"
@@ -495,40 +413,33 @@ export function EstimateWizard({
               transition={{ duration: 0.24, ease: "easeOut" }}
             >
               <h3 className="font-display text-xl font-extrabold text-[#1B365D]">
-                Set Your Budget &amp; Timeline
+                Project Scope &amp; Timeline
               </h3>
               <p className="mt-1 text-xs text-[#475569]">
-                Helps us suggest the right plywood, hardware, and finish tier.
+                Tell us the work focus and when you expect handover so we can plan cleanly.
               </p>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {BUDGETS.map((b) => {
-                  const active = budget === b;
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                {PROJECT_SCOPES.map((s) => {
+                  const active = projectScope === s;
                   return (
                     <button
-                      key={b}
+                      key={s}
                       type="button"
-                      onClick={() => setBudget(b)}
-                      className={`rounded-2xl border px-3 py-3 text-center transition-all active:scale-[0.98] ${
+                      onClick={() => setProjectScope(s)}
+                      className={`rounded-2xl border px-4 py-3.5 text-center text-xs font-bold transition-all active:scale-[0.98] ${
                         active
                           ? "border-[#1B365D] bg-[#1B365D] text-white shadow-xs"
                           : "border-[#E4DDD2] bg-[#FAF7F2]/60 text-[#1B365D] hover:border-[#1B365D]/45"
                       }`}
                     >
-                      <span
-                        className={`block text-[10px] font-bold uppercase ${
-                          active ? "text-[#F5D692]" : "text-[#C5A059]"
-                        }`}
-                      >
-                        ₹ Budget
-                      </span>
-                      <span className="mt-0.5 block text-xs font-bold">{b}</span>
+                      {s}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <p className="text-xs font-bold text-[#1B365D]">Handover / Possession Stage</p>
                 <div className="no-scrollbar mt-2 inline-flex w-fit max-w-full overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
                   {POSSESSION.map((p) => {
@@ -561,14 +472,13 @@ export function EstimateWizard({
                 onClick={() => setStep(5)}
                 className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
               >
-                <Sparkles className="h-4 w-4 text-[#F5D692]" />
-                Generate My Estimate
+                Continue to Contact Details
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
             </motion.div>
           )}
 
-          {/* STEP 5: Instant Rolling Estimate Range + WhatsApp BOQ Form */}
+          {/* STEP 5: Custom Quote Summary + WhatsApp Delivery */}
           {step === 5 && (
             <motion.div
               key="step5"
@@ -577,18 +487,15 @@ export function EstimateWizard({
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              {/* Crisp Navy Estimate Banner (High Contrast) */}
-              <div className="rounded-2xl bg-[#1B365D] p-5 text-center text-white shadow-sm">
+              <div className="rounded-2xl bg-[#1B365D] p-5 text-white shadow-sm">
                 <p className="text-[11px] font-bold tracking-wider text-[#F5D692] uppercase">
-                  {isCalculating
-                    ? "Calculating room-wise estimate..."
-                    : `${homeType} · ${scopeTitle}`}
+                  Custom Quote Brief Ready
                 </p>
-                <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  ₹{rollingLow.toFixed(1)}L – ₹{rollingHigh.toFixed(1)}L
+                <p className="mt-1 font-display text-xl font-extrabold">
+                  {homeType} · {projectScope}
                 </p>
-                <p className="mt-1 text-xs text-white/75">
-                  Indicative Bengaluru range for {selectedSpaceNames}
+                <p className="mt-1 text-xs text-white/80">
+                  {scopeTitle} · {selectedSpaceNames} · {possession}
                 </p>
               </div>
 
@@ -596,10 +503,10 @@ export function EstimateWizard({
                 <div className="py-6 text-center">
                   <CheckCircle2 className="mx-auto h-11 w-11 text-[#1F7A4D]" />
                   <h4 className="mt-3 font-display text-xl font-bold text-[#1B365D]">
-                    Your BOQ summary is ready!
+                    Your brief is ready to send!
                   </h4>
                   <p className="mt-1.5 text-sm text-[#475569]">
-                    Tap below to send these exact details to Nagaraj on WhatsApp for a room-wise quote.
+                    Tap below to share these details directly with Nagaraj on WhatsApp for a custom room-wise quote.
                   </p>
                   <div className="mt-5 flex flex-wrap justify-center gap-3">
                     <a
@@ -623,7 +530,7 @@ export function EstimateWizard({
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
                   <p className="text-center text-xs font-semibold text-[#475569]">
-                    Get the detailed room-wise BOQ &amp; 3D concepts directly on WhatsApp:
+                    Where should we send your custom room-wise quote?
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <input
@@ -659,7 +566,7 @@ export function EstimateWizard({
                     className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
                   >
                     <WhatsAppSvg className="h-4.5 w-4.5 text-[#25D366]" />
-                    Get Room-Wise BOQ on WhatsApp
+                    Get Custom Quote on WhatsApp
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
 

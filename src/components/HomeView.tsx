@@ -293,7 +293,7 @@ export function HomeView() {
               Planning a 2, 3, or 4 BHK in Bengaluru?
             </h2>
             <p className="mt-2 text-sm text-white/80 sm:text-base">
-              Pick your rooms, finishes, and timeline—get a realistic estimate range and room-wise BOQ on WhatsApp.
+              Pick your rooms, finishes, and timeline—get a custom room-wise quote on WhatsApp.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

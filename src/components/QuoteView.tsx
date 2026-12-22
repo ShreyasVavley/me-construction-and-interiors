@@ -9,9 +9,8 @@ import { SITE_CONFIG } from "@/lib/siteData";
 
 export function QuoteView() {
   const searchParams = useSearchParams();
-  const initialConfig = searchParams.get("config") ?? searchParams.get("tier") ?? "";
+  const initialConfig = searchParams.get("config") ?? "";
   const initialBhk = searchParams.get("bhk") ?? "";
-  const initialBudget = searchParams.get("budget") ?? "";
 
   const [presetLook, setPresetLook] = useState(initialConfig);
 
@@ -26,7 +25,7 @@ export function QuoteView() {
             Planning a 2, 3, or 4 BHK in Bengaluru?
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-[#475569]">
-            Share your floor plan or apartment details. We&apos;ll walk through your requirements and send a straightforward room-wise estimate—no pushy sales calls.
+            Share your floor plan or apartment details. We&apos;ll walk through your requirements and send a custom room-wise quote on WhatsApp—no pushy sales calls.
           </p>
 
           <div className="mt-8 space-y-4 rounded-3xl border border-[#E7E1D8] bg-white p-6">
@@ -42,7 +41,7 @@ export function QuoteView() {
                 {SITE_CONFIG.phoneDisplay}
               </a>
               <a
-                href="https://wa.me/91XXXXXXXXXX?text=Hi%20Nagaraj%2C%20I%27d%20like%20an%20estimate%20for%20my%20home%20interiors."
+                href="https://wa.me/91XXXXXXXXXX?text=Hi%20Nagaraj%2C%20I%27d%20like%20a%20custom%20quote%20for%20my%20home%20interiors."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 font-semibold text-[#1F7A4D] hover:underline"
@@ -59,7 +58,7 @@ export function QuoteView() {
                 <InstagramIcon className="h-4 w-4" />
                 {SITE_CONFIG.instagramHandle}
               </a>
-              <p className="flex items-start gap-2.5 pt-2 border-t border-[#EFEAE2] text-xs leading-relaxed">
+              <p className="flex items-start gap-2.5 border-t border-[#EFEAE2] pt-2 text-xs leading-relaxed">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D63B2F]" />
                 <span>
                   South Bengaluru — Kanakapura Road, Banashankari, JP Nagar, Whitefield, Vijayanagar &amp; nearby areas (Pin 560016).
@@ -72,7 +71,6 @@ export function QuoteView() {
         <EstimateWizard
           presetLook={presetLook}
           presetBhk={initialBhk}
-          presetBudget={initialBudget}
           onClearPreset={() => setPresetLook("")}
         />
       </div>
