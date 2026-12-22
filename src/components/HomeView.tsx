@@ -3,8 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Box, ExternalLink, MapPin } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { ExploreSection } from "@/components/ExploreSection";
@@ -25,24 +24,6 @@ const HeroLivingRoom3D = dynamic(
     ),
   }
 );
-
-function CountUp({ to, duration = 1.1 }: { to: number; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setVal(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, to, duration]);
-
-  return <span ref={ref}>{val.toLocaleString("en-IN")}</span>;
-}
 
 export function HomeView() {
   const router = useRouter();
@@ -132,10 +113,10 @@ export function HomeView() {
             >
               <div className="pr-3">
                 <p className="font-display text-xl font-extrabold text-[#1B365D] sm:text-2xl">
-                  <CountUp to={6752} />+
+                  Turnkey
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-[#475569]">
-                  Instagram Followers
+                  Civil + Interiors
                 </p>
               </div>
               <div className="sm:px-3.5">

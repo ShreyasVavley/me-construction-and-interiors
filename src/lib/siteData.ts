@@ -10,7 +10,6 @@ export const SITE_CONFIG = {
   emailDisplay: "hello@meconstructioninteriors.in",
   instagramHandle: "@me_construction_and_interiors",
   instagramUrl: "https://www.instagram.com/me_construction_and_interiors",
-  followers: "6,752",
   postsCount: "78",
   whatsappNumberPlaceholder: "9198XXXXXXXX",
   isContactConfirmed: false,
