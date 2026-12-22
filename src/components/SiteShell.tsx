@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
@@ -63,7 +63,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   >
                     {item.label}
                     {active && (
-                      <span className="absolute right-1.5 -bottom-0.5 left-1.5 h-[2px] rounded-full bg-[#D63B2F]" />
+                      <motion.span
+                        layoutId="headerActiveNav"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute right-1.5 -bottom-0.5 left-1.5 h-[2px] rounded-full bg-[#D63B2F]"
+                      />
                     )}
                   </Link>
                 );

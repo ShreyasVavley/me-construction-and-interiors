@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Box } from "lucide-react";
 import { HardwareWarrantyBar } from "@/components/HardwareWarrantyBar";
 import { SERVICE_GROUPS } from "@/lib/siteData";
@@ -21,9 +22,13 @@ export function ServicesView() {
       </div>
 
       <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
-        {SERVICE_GROUPS.map((group) => (
-          <div
+        {SERVICE_GROUPS.map((group, gIdx) => (
+          <motion.div
             key={group.id}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.42, delay: gIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-full flex-col rounded-3xl border border-[#E7E1D8] bg-white p-6 sm:p-7"
           >
             <div className="pb-5">
@@ -82,7 +87,7 @@ export function ServicesView() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 

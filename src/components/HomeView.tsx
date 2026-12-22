@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Box, ExternalLink, MapPin } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { ExploreSection } from "@/components/ExploreSection";
@@ -27,6 +28,12 @@ const HeroLivingRoom3D = dynamic(
 
 export function HomeView() {
   const router = useRouter();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const hero3DY = useTransform(scrollYProgress, [0, 1], [0, 32]);
   const featuredProjects = PROJECTS.slice(0, 3);
 
   const handleExploreSelect = (tab: "kitchen" | "wardrobe" | "dollhouse" | "living") => {
@@ -40,7 +47,7 @@ export function HomeView() {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="arch-grid relative w-full border-b border-[#E7E1D8]">
+      <section ref={heroRef} className="arch-grid relative w-full border-b border-[#E7E1D8]">
         <div className="grid w-full grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-12 lg:px-8 lg:py-10">
           <div className="min-w-0 max-w-full lg:col-span-5">
             <motion.div
@@ -146,9 +153,12 @@ export function HomeView() {
             </motion.div>
           </div>
 
-          <div className="h-[340px] w-full min-w-0 max-w-full overflow-hidden sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]">
+          <motion.div
+            style={{ y: hero3DY }}
+            className="h-[340px] w-full min-w-0 max-w-full overflow-hidden will-change-transform sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]"
+          >
             <HeroLivingRoom3D />
-          </div>
+          </motion.div>
         </div>
 
         <div className="flex justify-center pt-1 pb-4">
@@ -159,7 +169,7 @@ export function HomeView() {
             <span>Scroll to explore</span>
             <motion.span
               aria-hidden="true"
-              animate={{ y: [0, 3.5, 0] }}
+              animate={{ y: [0, 5, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
               className="inline-block"
             >
