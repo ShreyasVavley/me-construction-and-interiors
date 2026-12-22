@@ -1,5 +1,10 @@
-import HomeClient from "@/components/HomeClient";
+import { HomeView } from "@/components/HomeView";
+import { PageEnter } from "@/components/PageEnter";
 
-export default function Home() {
-  return <HomeClient />;
+export default function HomePage() {
+  return (
+    <PageEnter>
+      <HomeView />
+    </PageEnter>
+  );
 }

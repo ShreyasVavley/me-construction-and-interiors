@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,18 +15,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "ME Construction And Interiors | Bengaluru Home Interiors & 3D Studio",
+  title: "ME Construction & Interiors | Bengaluru Home Interiors & 3D Studio",
   description:
-    "One stop for all your dream homes. End-to-end 2BHK, 3BHK & 4BHK residential interiors, modular kitchens, wardrobes, false ceilings, and civil work across South Bengaluru including Brigade Seven Gardens & Sattva Misty Charm.",
-  keywords: [
-    "ME Construction And Interiors",
-    "Interior Designers South Bengaluru",
-    "Brigade Seven Gardens interiors",
-    "Sattva Misty Charm interiors",
-    "2BHK 3BHK modular kitchen Bangalore",
-    "Interiors by Nagaraj",
-    "factory to site interiors Bangalore",
-  ],
+    "Modular kitchens, wardrobes, false ceilings, and turnkey civil work for 2, 3, and 4 BHK homes across South Bengaluru. Supervised directly by Nagaraj.",
 };
 
 export default function RootLayout({
@@ -35,8 +27,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen antialiased bg-[var(--bg-base)] text-[var(--text-primary)]">
-        {children}
+      <body className="min-h-screen antialiased bg-[#FAF7F2] text-[#1B2028]">
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
