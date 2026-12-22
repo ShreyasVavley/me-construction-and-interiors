@@ -110,47 +110,6 @@ export function HomeView() {
                 </span>
               </Link>
             </motion.div>
-
-            {/* 4-Stat Trust Bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.24, ease: "easeOut" }}
-              className="mt-8 grid grid-cols-2 gap-y-4 border-t border-[#DED7CC] pt-5 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-[#DED7CC]"
-            >
-              <div className="pr-3">
-                <p className="font-display text-xl font-extrabold text-[#1B365D] sm:text-2xl">
-                  Turnkey
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#475569]">
-                  Civil + Interiors
-                </p>
-              </div>
-              <div className="sm:px-3.5">
-                <p className="font-display text-xl font-extrabold text-[#1B365D] sm:text-2xl">
-                  2 / 3 / 4
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#475569]">
-                  BHK Home Interiors
-                </p>
-              </div>
-              <div className="pr-3 sm:px-3.5">
-                <p className="font-display text-xl font-extrabold text-[#D63B2F] sm:text-2xl">
-                  Direct
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#475569]">
-                  Supervision by Nagaraj
-                </p>
-              </div>
-              <div className="sm:pl-3.5">
-                <p className="font-display text-xl font-extrabold text-[#1B365D] sm:text-2xl">
-                  10 Yrs
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[#475569]">
-                  Structural Warranty
-                </p>
-              </div>
-            </motion.div>
           </div>
 
           <motion.div
@@ -158,6 +117,34 @@ export function HomeView() {
             className="h-[340px] w-full min-w-0 max-w-full overflow-hidden will-change-transform sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]"
           >
             <HeroLivingRoom3D />
+          </motion.div>
+
+          {/* Full-Width 4-Stat Trust Bar below the 2-col Hero grid */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.24, ease: "easeOut" }}
+            className="col-span-full mt-8 grid grid-cols-2 gap-4 border-t border-[#1B365D]/10 pt-6 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#1B365D]/10"
+          >
+            {[
+              { value: "Turnkey", label: "Civil + Interiors", accent: false },
+              { value: "2 / 3 / 4 BHK", label: "Home Interiors", accent: false },
+              { value: "Direct", label: "Supervised by Nagaraj", accent: true },
+              { value: "10 Yrs", label: "Structural Warranty", accent: false },
+            ].map((stat) => (
+              <div key={stat.value} className="text-left md:px-6 first:md:pl-0 last:md:pr-0">
+                <p
+                  className={`whitespace-nowrap font-display text-xl font-bold tracking-tight md:text-2xl ${
+                    stat.accent ? "text-[#D63B2F]" : "text-[#1B365D]"
+                  }`}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-0.5 text-xs text-[#1B365D]/65 md:text-sm">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </motion.div>
         </div>
 
