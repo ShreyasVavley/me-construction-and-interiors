@@ -19,6 +19,9 @@ export function HeroShowcase3D() {
   const rotateX = useTransform(y, [-0.5, 0.5], [4, -4]);
   const imgX = useTransform(x, [-0.5, 0.5], [10, -10]);
   const imgY = useTransform(y, [-0.5, 0.5], [10, -10]);
+  // Soft daylight glint sweeping gently across the marble/glass frame with cursor
+  const sheenX = useTransform(x, [-0.5, 0.5], ["-35%", "35%"]);
+  const sheenY = useTransform(y, [-0.5, 0.5], ["-25%", "25%"]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = frameRef.current;
@@ -34,7 +37,13 @@ export function HeroShowcase3D() {
   };
 
   return (
-    <div className="w-full" style={{ perspective: 1200 }}>
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96, y: 18 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full"
+      style={{ perspective: 1200 }}
+    >
       <motion.div
         ref={frameRef}
         onPointerMove={handlePointerMove}
@@ -42,19 +51,37 @@ export function HeroShowcase3D() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E5D6C4] bg-[#061E49] shadow-[0_28px_64px_-22px_rgba(6,30,73,0.28)] will-change-transform"
       >
-        {/* Real Photorealistic Living & Marble TV Suite Photo with Inner Shift */}
+        {/* Real Photorealistic Living & Marble TV Suite Photo with Subtle Ken Burns + Parallax */}
         <motion.div
           style={{ x: imgX, y: imgY, scale: 1.06 }}
           className="absolute inset-0 h-full w-full will-change-transform"
         >
-          <img
+          <motion.img
             src="/media/3bhk-sliding-wardrobe-1.jpg"
             alt="ME Construction & Interiors — Marble TV Unit & Warm Cove Living Suite"
+            animate={{ scale: [1, 1.035, 1] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
             className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
               warmCove
                 ? "brightness-90 contrast-105 saturate-110"
                 : "brightness-100 contrast-100 saturate-100"
             }`}
+          />
+        </motion.div>
+
+        {/* Subtle Sunlight Specular Glint Responding to Pointer Tilt */}
+        <motion.div
+          aria-hidden="true"
+          style={{ x: sheenX, y: sheenY }}
+          className="pointer-events-none absolute -inset-1/2 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        >
+          <div
+            className="h-full w-full"
+            style={{
+              background: warmCove
+                ? "radial-gradient(circle at center, rgba(255,213,153,0.22) 0%, transparent 55%)"
+                : "radial-gradient(circle at center, rgba(255,255,255,0.20) 0%, transparent 52%)",
+            }}
           />
         </motion.div>
 
@@ -127,6 +154,6 @@ export function HeroShowcase3D() {
           <span aria-hidden="true">→</span>
         </Link>
       </div>
-    </div>
+    </motion.div>
   );
 }
