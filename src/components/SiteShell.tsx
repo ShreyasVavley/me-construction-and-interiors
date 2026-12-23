@@ -21,6 +21,23 @@ const NAV_LINKS = [
 const WA_DEFAULT_URL =
   "https://wa.me/91XXXXXXXXXX?text=Hi%20Nagaraj%2C%20I%27d%20like%20an%20estimate%20for%20my%20home%20interiors.";
 
+const GMAIL_COMPOSE_URL =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=meconstructionandinteriors@gmail.com";
+
+const footerGridVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
+const footerColVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#061E49]/30 focus-visible:ring-offset-2";
 
@@ -133,11 +150,29 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {/* Page Content */}
         <main className="flex-1 w-full">{children}</main>
 
-        {/* Shared 4-Column Professional Footer */}
-        <footer className="w-full border-t border-[#061E49]/10 bg-[#F4EFE6]">
+        {/* Shared 4-Column Professional Footer with Architectural Motion */}
+        <footer className="relative w-full bg-[#F4EFE6]">
+          {/* Animated left-to-right top divider line */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "left" }}
+            className="h-[1px] w-full bg-[#061E49]/15"
+          />
+
           <div className="w-full px-4 py-14 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-              <div className="lg:col-span-4">
+            <motion.div
+              variants={footerGridVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12"
+            >
+              {/* Column 1: Brand */}
+              <motion.div variants={footerColVariants} className="lg:col-span-4">
                 <Link href="/" className={`inline-flex items-center rounded-lg ${FOCUS_RING}`} aria-label="ME Construction & Interiors">
                   <BrandLogo variant="full" theme="navy" height={58} />
                 </Link>
@@ -145,43 +180,52 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   Civil work, modular kitchens, and complete home interiors across Bengaluru. Supervised directly on-site by Nagaraj.
                 </p>
                 <div className="mt-5 flex items-center gap-3">
-                  <a
+                  <motion.a
+                    whileHover={{ y: -2, scale: 1.06 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 24 }}
                     href={SITE_CONFIG.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#061E49]/15 bg-white text-[#061E49] transition-all hover:-translate-y-0.5 hover:border-[#061E49] hover:bg-[#061E49] hover:text-white ${FOCUS_RING}`}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#061E49]/15 bg-white text-[#061E49] transition-colors hover:border-[#061E49] hover:bg-[#061E49] hover:text-white ${FOCUS_RING}`}
                   >
                     <InstagramIcon className="h-4 w-4" />
-                  </a>
-                  <a
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ y: -2, scale: 1.06 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 24 }}
                     href={WA_DEFAULT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/30 bg-[#25D366] text-white transition-all hover:-translate-y-0.5 hover:border-[#061E49] hover:bg-[#061E49] ${FOCUS_RING}`}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/30 bg-[#25D366] text-white transition-colors hover:border-[#061E49] hover:bg-[#061E49] ${FOCUS_RING}`}
                   >
                     <WhatsAppIcon className="h-5 w-5" />
-                  </a>
+                  </motion.a>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-2">
+              {/* Column 2: Explore */}
+              <motion.div variants={footerColVariants} className="lg:col-span-2">
                 <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Explore
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#53647A]">
                   {NAV_LINKS.map((item) => (
                     <li key={item.href}>
-                      <Link href={item.href} className={`transition-colors hover:text-[#061E49] ${FOCUS_RING}`}>
+                      <Link
+                        href={item.href}
+                        className={`inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#061E49] ${FOCUS_RING}`}
+                      >
                         {item.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-3">
+              {/* Column 3: Services */}
+              <motion.div variants={footerColVariants} className="lg:col-span-2">
                 <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Services
                 </h3>
@@ -194,15 +238,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     "Civil & Prep Work",
                   ].map((item) => (
                     <li key={item}>
-                      <Link href="/services" className={`transition-colors hover:text-[#061E49] ${FOCUS_RING}`}>
+                      <Link
+                        href="/services"
+                        className={`inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#061E49] ${FOCUS_RING}`}
+                      >
                         {item}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-3">
+              {/* Column 4: Contact & Areas (wider so Gmail fits on one crisp line) */}
+              <motion.div variants={footerColVariants} className="lg:col-span-4">
                 <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Contact &amp; Areas
                 </h3>
@@ -224,8 +272,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     <span>Chat on WhatsApp</span>
                   </a>
                   <a
-                    href={`mailto:${SITE_CONFIG.emailDisplay}`}
-                    className={`block break-all transition-colors hover:text-[#061E49] ${FOCUS_RING}`}
+                    href={GMAIL_COMPOSE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-block whitespace-nowrap text-[13px] transition-colors hover:text-[#061E49] hover:underline ${FOCUS_RING}`}
                   >
                     {SITE_CONFIG.emailDisplay}
                   </a>
@@ -243,12 +293,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#061E49]/10 pt-6 text-xs text-[#061E49]/60 sm:flex-row">
+            {/* Bottom Bar — Copyright Left Only */}
+            <div className="mt-10 flex items-center justify-start border-t border-[#061E49]/10 pt-6 text-xs text-[#061E49]/65 md:pr-20">
               <span>© 2026 ME Construction &amp; Interiors. All rights reserved.</span>
-              <span>Bengaluru, Karnataka · Pin 560016</span>
             </div>
           </div>
         </footer>
