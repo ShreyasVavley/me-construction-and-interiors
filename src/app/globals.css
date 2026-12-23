@@ -46,7 +46,14 @@ body {
   background-color: var(--me-ivory);
   color: var(--text-primary);
   font-family: var(--font-vera), Arial, system-ui, sans-serif;
+  font-size: 15px;
   overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

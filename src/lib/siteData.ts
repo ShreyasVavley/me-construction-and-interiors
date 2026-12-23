@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   region: "Kanakapura Road, Banashankari, JP Nagar, Whitefield, Vijayanagar & nearby areas.",
   warrantyLabel: "Up to 10-Year Structural Warranty",
   phoneDisplay: "+91 98XXX XXXXX",
-  emailDisplay: "hello@meconstructioninteriors.in",
+  emailDisplay: "meconstructionandinteriors@gmail.com",
   instagramHandle: "@me_construction_and_interiors",
   instagramUrl: "https://www.instagram.com/me_construction_and_interiors",
   postsCount: "78",

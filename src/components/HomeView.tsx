@@ -49,13 +49,13 @@ export function HomeView() {
     <div className="w-full">
       {/* Hero Section */}
       <section ref={heroRef} className="arch-grid relative w-full border-b border-[#E5D6C4]">
-        <div className="grid w-full grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 md:py-10 lg:grid-cols-12 lg:px-8 lg:py-10">
+        <div className="grid w-full grid-cols-1 items-center gap-7 px-4 pt-6 pb-4 sm:px-6 md:pt-8 lg:grid-cols-12 lg:px-8">
           <div className="min-w-0 max-w-full lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="inline-flex h-7 w-fit items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D8D1C6] bg-white px-3 text-[11px] font-medium tracking-wide text-[#061E49] shadow-xs"
+              className="inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D8D1C6] bg-white px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#061E49] shadow-xs"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#91472E]" />
               <span>South Bengaluru · Turnkey Civil &amp; Interiors</span>
@@ -65,7 +65,7 @@ export function HomeView() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-display text-4xl font-extrabold tracking-tight text-[#061E49] sm:text-5xl xl:text-[56px] xl:leading-[1.06]"
+              className="mt-4 font-display text-4xl font-bold tracking-tight text-[#061E49] sm:text-5xl lg:text-[54px] lg:leading-[1.08]"
             >
               Your home, built properly{" "}
               <span className="relative inline-block text-[#91472E]">
@@ -78,7 +78,7 @@ export function HomeView() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg"
+              className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#334155] md:text-[17px]"
             >
               Modular kitchens, wardrobes, false ceilings, and civil work for 2, 3, and 4
               BHK homes across Bengaluru. Supervised directly by{" "}
@@ -90,11 +90,11 @@ export function HomeView() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 flex flex-wrap items-center gap-3.5"
+              className="mt-6 flex flex-wrap items-center gap-3.5"
             >
               <Link
                 href="/quote"
-                className="group inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#061E49] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(27,54,93,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#061E49] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(6,30,73,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
               >
                 Get a Free Quote
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -102,7 +102,7 @@ export function HomeView() {
 
               <Link
                 href="/portfolio"
-                className="group relative inline-flex h-11 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border border-[#061E49]/30 bg-white px-6 text-sm font-semibold text-[#061E49] transition-all duration-300 hover:border-[#061E49] active:scale-[0.98]"
+                className="group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border border-[#061E49]/30 bg-white px-6 py-3 text-[15px] font-semibold text-[#061E49] transition-all duration-300 hover:border-[#061E49] active:scale-[0.98]"
               >
                 <span
                   aria-hidden="true"
@@ -118,7 +118,7 @@ export function HomeView() {
 
           <motion.div
             style={{ y: hero3DY }}
-            className="relative h-[340px] w-full min-w-0 max-w-full will-change-transform sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]"
+            className="relative h-[340px] w-full min-w-0 max-w-full will-change-transform sm:h-[420px] lg:col-span-7 lg:h-[465px] xl:h-[495px]"
           >
             <DraftingCorners />
             <div className="h-full w-full overflow-hidden rounded-3xl">
@@ -131,7 +131,7 @@ export function HomeView() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.24, ease: "easeOut" }}
-            className="col-span-full mt-8 grid grid-cols-2 gap-4 border-t border-[#061E49]/10 pt-6 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#061E49]/10"
+            className="col-span-full mt-6 grid grid-cols-2 gap-4 border-t border-[#061E49]/10 pt-5 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#061E49]/10"
           >
             {[
               { value: "Turnkey", label: "Civil + Interiors", accent: false },
@@ -141,13 +141,13 @@ export function HomeView() {
             ].map((stat) => (
               <div key={stat.value} className="text-left md:px-6 first:md:pl-0 last:md:pr-0">
                 <p
-                  className={`whitespace-nowrap font-display text-xl font-bold tracking-tight md:text-2xl ${
+                  className={`whitespace-nowrap font-display text-2xl font-bold tracking-tight md:text-[26px] ${
                     stat.accent ? "text-[#91472E]" : "text-[#061E49]"
                   }`}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-0.5 text-xs text-[#061E49]/65 md:text-sm">
+                <p className="mt-0.5 text-sm text-[#061E49]/70">
                   {stat.label}
                 </p>
               </div>

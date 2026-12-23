@@ -53,7 +53,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative whitespace-nowrap rounded-md px-1.5 py-1 text-sm font-semibold transition-colors ${FOCUS_RING} ${
+                    className={`relative whitespace-nowrap rounded-md px-1.5 py-1 text-[15px] font-medium transition-colors ${FOCUS_RING} ${
                       active
                         ? "text-[#061E49]"
                         : "text-[#53647A] hover:text-[#061E49]"
