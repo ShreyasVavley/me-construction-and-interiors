@@ -1,40 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Box, ExternalLink, MapPin } from "lucide-react";
 import { ArchitecturalDivider, DraftingCorners, DraftingUnderline } from "@/components/ArchitecturalAccents";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { ExploreSection } from "@/components/ExploreSection";
+import { HeroShowcase3D } from "@/components/HeroShowcase3D";
 import { TrustBentoGrid } from "@/components/TrustBentoGrid";
 import { PROJECTS, SITE_CONFIG } from "@/lib/siteData";
 
-const HeroLivingRoom3D = dynamic(
-  () => import("@/components/three/HeroLivingRoom3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center rounded-3xl border border-[#E5D6C4] bg-[#EFECE6]">
-        <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#061E49] border-t-transparent" />
-          <p className="mt-3 text-xs font-semibold text-[#061E49]">Loading 3D Living Suite…</p>
-        </div>
-      </div>
-    ),
-  }
-);
-
 export function HomeView() {
   const router = useRouter();
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const hero3DY = useTransform(scrollYProgress, [0, 1], [0, 32]);
   const featuredProjects = PROJECTS.slice(0, 3);
 
   const handleExploreSelect = (tab: "kitchen" | "wardrobe" | "dollhouse" | "living") => {
@@ -48,8 +26,8 @@ export function HomeView() {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section ref={heroRef} className="arch-grid relative w-full border-b border-[#E5D6C4]">
-        <div className="grid w-full grid-cols-1 items-center gap-6 px-4 pt-4 pb-3 sm:px-6 md:pt-6 lg:grid-cols-12 lg:px-8">
+      <section className="arch-grid relative w-full border-b border-[#E5D6C4]">
+        <div className="grid w-full grid-cols-1 items-center gap-6 px-4 pt-4 pb-3 sm:px-6 md:pt-5 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="min-w-0 max-w-full lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -116,25 +94,9 @@ export function HomeView() {
             </motion.div>
           </div>
 
-          <div className="min-w-0 max-w-full lg:col-span-7">
-            <motion.div
-              style={{ y: hero3DY }}
-              className="relative h-[320px] w-full min-w-0 max-w-full will-change-transform sm:h-[395px] lg:h-[430px] xl:h-[460px]"
-            >
-              <DraftingCorners />
-              <div className="h-full w-full overflow-hidden rounded-3xl">
-                <HeroLivingRoom3D />
-              </div>
-            </motion.div>
-            <div className="mt-2.5 flex justify-center lg:justify-end">
-              <Link
-                href="/3d-studio"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#53647A] transition-colors hover:text-[#061E49]"
-              >
-                <span>Drag to orbit · Scroll to zoom · Click to open full 3D Studio</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+          <div className="relative min-w-0 max-w-full lg:col-span-7">
+            <DraftingCorners />
+            <HeroShowcase3D />
           </div>
 
           {/* Full-Width 4-Stat Trust Bar below the 2-col Hero grid */}
@@ -142,7 +104,7 @@ export function HomeView() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.24, ease: "easeOut" }}
-            className="col-span-full mt-6 grid grid-cols-2 gap-4 border-t border-[#061E49]/10 pt-5 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#061E49]/10"
+            className="col-span-full mt-3 grid grid-cols-2 gap-4 border-t border-[#061E49]/10 pt-4 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#061E49]/10"
           >
             {[
               { value: "Turnkey", label: "Civil + Interiors", accent: false },
