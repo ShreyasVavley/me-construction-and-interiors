@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --brand-navy: #1b365d;
-  --brand-navy-deep: #11233e;
-  --brand-red: #d63b2f;
+  /* Official ME Brand Palette (05-Palette/ME.css) */
+  --me-navy: #061e49;
+  --me-ivory: #fefaf7;
+  --me-sand: #e5d6c4;
+  --me-slate: #53647a;
+  --me-terracotta: #91472e;
+  --me-white: #ffffff;
+  --me-black: #000000;
+
+  /* App theme aliases */
+  --brand-navy: #061e49;
+  --brand-navy-deep: #041432;
+  --brand-red: #91472e;
   --accent-brass: #c5a059;
-  --bg-base: #faf7f2;
+  --bg-base: #fefaf7;
   --bg-surface: #ffffff;
   --text-primary: #1b2028;
-  --text-muted: #475569;
-  --border-subtle: #e7e1d8;
+  --text-muted: #53647a;
+  --border-subtle: #e5d6c4;
 }
 
 @theme inline {

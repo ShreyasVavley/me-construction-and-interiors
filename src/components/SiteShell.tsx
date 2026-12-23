@@ -36,16 +36,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {/* Shared Sticky Header */}
         <header className="sticky top-0 z-50 w-full border-b border-[#E7E1D8]/90 bg-[#FAF7F2]/95 backdrop-blur-md">
           <div className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-            <Link href="/" className={`flex shrink-0 items-center gap-3 rounded-lg ${FOCUS_RING}`}>
-              <BrandLogo size={42} />
-              <div className="leading-tight">
-                <span className="block font-display text-sm font-extrabold tracking-tight text-[#1B365D] sm:text-base">
-                  ME CONSTRUCTION
-                </span>
-                <span className="block text-[11px] font-semibold tracking-wider text-[#475569] uppercase">
-                  &amp; INTERIORS · BENGALURU
-                </span>
-              </div>
+            <Link href="/" className={`flex shrink-0 items-center rounded-lg py-0.5 ${FOCUS_RING}`} aria-label="ME Construction & Interiors — Home">
+              <BrandLogo variant="full" theme="navy" height={40} />
             </Link>
 
             <nav className="hidden items-center gap-6 lg:flex">
@@ -140,16 +132,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="w-full px-4 py-14 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <Link href="/" className={`inline-flex items-center gap-3 rounded-lg ${FOCUS_RING}`}>
-                  <BrandLogo size={46} />
-                  <div className="leading-tight">
-                    <span className="block font-display text-base font-extrabold tracking-tight text-[#1B365D]">
-                      ME Construction &amp; Interiors
-                    </span>
-                    <span className="block text-[11px] font-semibold tracking-wider text-[#475569] uppercase">
-                      Bengaluru
-                    </span>
-                  </div>
+                <Link href="/" className={`inline-flex items-center rounded-lg ${FOCUS_RING}`} aria-label="ME Construction & Interiors">
+                  <BrandLogo variant="full" theme="navy" height={48} />
                 </Link>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#475569]">
                   Civil work, modular kitchens, and complete home interiors across Bengaluru. Supervised directly on-site by Nagaraj.

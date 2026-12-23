@@ -47,12 +47,12 @@ export function TrustBentoGrid() {
         </div>
 
         <div className="mt-8 flex items-center gap-3.5 rounded-2xl border border-[#1B365D]/10 bg-white p-4">
-          <BrandLogo size={44} />
+          <BrandLogo variant="badge" height={46} />
           <div>
-            <p className="font-display text-sm font-bold text-[#1B365D]">
+            <p className="font-display text-sm font-bold text-[#061E49]">
               {SITE_CONFIG.brandName}
             </p>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#53647A]">
               South Bengaluru · Pin 560016
             </p>
           </div>

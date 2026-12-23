@@ -61,13 +61,13 @@ export function ProcessView() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 rounded-2xl border border-[#E7E1D8] bg-[#FAF7F2] p-6">
-            <BrandLogo size={64} />
+          <div className="flex items-center gap-4 rounded-2xl border border-[#1B365D]/10 bg-[#FEFAF7] p-6">
+            <BrandLogo variant="badge" height={58} />
             <div>
-              <p className="font-display text-base font-bold text-[#1B365D]">
+              <p className="font-display text-base font-bold text-[#061E49]">
                 {SITE_CONFIG.brandName}
               </p>
-              <p className="mt-0.5 text-xs text-[#475569]">
+              <p className="mt-0.5 text-xs text-[#53647A]">
                 South Bengaluru · Pin 560016
               </p>
               <a
