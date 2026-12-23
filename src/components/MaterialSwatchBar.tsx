@@ -30,7 +30,7 @@ const MATERIALS = [
     id: "merino",
     name: "Merino Laminates",
     spec: "1.0 mm High-Pressure Decorative",
-    swatch: "linear-gradient(135deg, #2E6F7E 0%, #1B365D 100%)",
+    swatch: "linear-gradient(135deg, #2E6F7E 0%, #061E49 100%)",
     why: "Scratch, stain, and heat-resistant surfaces ideal for busy Indian kitchens and everyday family use.",
   },
   {
@@ -46,11 +46,11 @@ export function MaterialSwatchBar() {
   const [selected, setSelected] = useState(MATERIALS[0]);
 
   return (
-    <div className="mt-8 rounded-3xl border border-[#E7E1D8] bg-white p-5 shadow-[0_10px_28px_-20px_rgba(27,54,93,0.18)] sm:p-6">
+    <div className="mt-8 rounded-3xl border border-[#E5D6C4] bg-white p-5 shadow-[0_10px_28px_-20px_rgba(27,54,93,0.18)] sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-[#1B365D]" />
-          <span className="text-xs font-bold tracking-wider text-[#1B365D] uppercase">
+          <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-[#061E49]" />
+          <span className="text-xs font-bold tracking-wider text-[#061E49] uppercase">
             Signature Materials &amp; Hardware
           </span>
         </div>
@@ -63,10 +63,10 @@ export function MaterialSwatchBar() {
                 key={mat.id}
                 type="button"
                 onClick={() => setSelected(mat)}
-                className={`relative inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]/30 ${
+                className={`relative inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#061E49]/30 ${
                   active
-                    ? "border-[#1B365D] bg-[#1B365D] text-white shadow-sm"
-                    : "border-[#1B365D]/12 bg-[#F1ECE3]/70 text-[#1B365D]/80 hover:border-[#1B365D]/35 hover:text-[#1B365D]"
+                    ? "border-[#061E49] bg-[#061E49] text-white shadow-sm"
+                    : "border-[#061E49]/12 bg-[#F1ECE3]/70 text-[#061E49]/80 hover:border-[#061E49]/35 hover:text-[#061E49]"
                 }`}
               >
                 <span
@@ -96,11 +96,11 @@ export function MaterialSwatchBar() {
                 style={{ background: selected.swatch }}
               />
               <div>
-                <p className="text-sm font-bold text-[#1B365D]">
+                <p className="text-sm font-bold text-[#061E49]">
                   {selected.name}{" "}
                   <span className="font-medium text-[#64748B]">· {selected.spec}</span>
                 </p>
-                <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
+                <p className="text-xs leading-relaxed text-[#53647A] sm:text-sm">
                   {selected.why}
                 </p>
               </div>

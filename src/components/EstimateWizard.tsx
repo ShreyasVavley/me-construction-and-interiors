@@ -153,15 +153,15 @@ export function EstimateWizard({
   const progressPct = (step / totalSteps) * 100;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-[#1B365D]/12 bg-white shadow-[0_18px_46px_-24px_rgba(27,54,93,0.2)]">
+    <div className="overflow-hidden rounded-3xl border border-[#061E49]/12 bg-white shadow-[0_18px_46px_-24px_rgba(27,54,93,0.2)]">
       {/* Top Progress Bar + Step Header */}
-      <div className="border-b border-[#EFEAE2] bg-[#FAF7F2]/80 px-6 pt-5 pb-4 sm:px-8">
+      <div className="border-b border-[#EFEAE2] bg-[#FEFAF7]/80 px-6 pt-5 pb-4 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 items-center rounded-full bg-[#1B365D] px-2.5 text-[11px] font-bold text-white">
+            <span className="inline-flex h-6 items-center rounded-full bg-[#061E49] px-2.5 text-[11px] font-bold text-white">
               Step {step} of {totalSteps}
             </span>
-            <span className="text-xs font-semibold text-[#475569]">
+            <span className="text-xs font-semibold text-[#53647A]">
               {step === 1 && "Home Type"}
               {step === 2 && "Requirement"}
               {step === 3 && "Interior Spaces"}
@@ -174,7 +174,7 @@ export function EstimateWizard({
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-[#1B365D] transition hover:bg-[#1B365D]/8"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold text-[#061E49] transition hover:bg-[#061E49]/8"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
@@ -186,20 +186,20 @@ export function EstimateWizard({
           <motion.div
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full rounded-full bg-[#1B365D]"
+            className="h-full rounded-full bg-[#061E49]"
           />
         </div>
 
         {presetLook && (
           <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#C5A059]/35 bg-[#FFF9ED] px-3 py-1.5 text-xs">
-            <span className="truncate font-semibold text-[#1B365D]">
+            <span className="truncate font-semibold text-[#061E49]">
               Attached: <span className="text-[#8C6239]">{presetLook}</span>
             </span>
             {onClearPreset && (
               <button
                 type="button"
                 onClick={onClearPreset}
-                className="shrink-0 font-bold text-[#475569] hover:text-[#D63B2F]"
+                className="shrink-0 font-bold text-[#53647A] hover:text-[#91472E]"
               >
                 Remove
               </button>
@@ -220,10 +220,10 @@ export function EstimateWizard({
               exit={{ opacity: 0, x: -14 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
             >
-              <h3 className="font-display text-xl font-extrabold text-[#1B365D]">
+              <h3 className="font-display text-xl font-extrabold text-[#061E49]">
                 Select Home Type
               </h3>
-              <p className="mt-1 text-xs text-[#475569]">
+              <p className="mt-1 text-xs text-[#53647A]">
                 Pick the property configuration you&apos;re planning in Bengaluru.
               </p>
 
@@ -237,18 +237,18 @@ export function EstimateWizard({
                       onClick={() => setHomeType(item.id)}
                       className={`flex items-center justify-between gap-2 rounded-2xl border p-4 text-left transition-all active:scale-[0.98] ${
                         selected
-                          ? "border-[#1B365D] bg-[#1B365D]/[0.05] shadow-xs"
-                          : "border-[#E4DDD2] bg-[#FAF7F2]/60 hover:border-[#1B365D]/40"
+                          ? "border-[#061E49] bg-[#061E49]/[0.05] shadow-xs"
+                          : "border-[#E4DDD2] bg-[#FEFAF7]/60 hover:border-[#061E49]/40"
                       } ${item.id === "Villa / Duplex" ? "col-span-2" : ""}`}
                     >
                       <div>
-                        <p className="text-sm font-bold text-[#1B365D]">{item.id}</p>
-                        <p className="mt-0.5 text-[11px] text-[#475569]">{item.sub}</p>
+                        <p className="text-sm font-bold text-[#061E49]">{item.id}</p>
+                        <p className="mt-0.5 text-[11px] text-[#53647A]">{item.sub}</p>
                       </div>
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${
                           selected
-                            ? "border-[#1B365D] bg-[#1B365D]"
+                            ? "border-[#061E49] bg-[#061E49]"
                             : "border-[#C7BFB3] bg-white"
                         }`}
                       >
@@ -262,7 +262,7 @@ export function EstimateWizard({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
+                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#061E49] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
               >
                 Next
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -279,10 +279,10 @@ export function EstimateWizard({
               exit={{ opacity: 0, x: -14 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
             >
-              <h3 className="font-display text-xl font-extrabold text-[#1B365D]">
+              <h3 className="font-display text-xl font-extrabold text-[#061E49]">
                 Choose Your Requirement
               </h3>
-              <p className="mt-1 text-xs text-[#475569]">
+              <p className="mt-1 text-xs text-[#53647A]">
                 Separate tracks for interiors, civil renovation, or turnkey construction.
               </p>
 
@@ -297,27 +297,27 @@ export function EstimateWizard({
                       onClick={() => setScope(item.id)}
                       className={`flex w-full items-center gap-3.5 rounded-2xl border p-4 text-left transition-all active:scale-[0.99] ${
                         selected
-                          ? "border-[#1B365D] bg-[#1B365D]/[0.05] shadow-xs"
-                          : "border-[#E4DDD2] bg-[#FAF7F2]/60 hover:border-[#1B365D]/40"
+                          ? "border-[#061E49] bg-[#061E49]/[0.05] shadow-xs"
+                          : "border-[#E4DDD2] bg-[#FEFAF7]/60 hover:border-[#061E49]/40"
                       }`}
                     >
                       <span
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
                           selected
-                            ? "border-[#1B365D] bg-[#1B365D] text-white"
-                            : "border-[#E0D9CE] bg-white text-[#1B365D]"
+                            ? "border-[#061E49] bg-[#061E49] text-white"
+                            : "border-[#E0D9CE] bg-white text-[#061E49]"
                         }`}
                       >
                         <Icon className="h-4.5 w-4.5" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-bold text-[#1B365D]">{item.title}</p>
-                        <p className="mt-0.5 text-xs text-[#475569]">{item.desc}</p>
+                        <p className="text-sm font-bold text-[#061E49]">{item.title}</p>
+                        <p className="mt-0.5 text-xs text-[#53647A]">{item.desc}</p>
                       </div>
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                           selected
-                            ? "border-[#1B365D] bg-[#1B365D]"
+                            ? "border-[#061E49] bg-[#061E49]"
                             : "border-[#C7BFB3] bg-white"
                         }`}
                       >
@@ -331,7 +331,7 @@ export function EstimateWizard({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
+                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#061E49] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
               >
                 Next
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -348,10 +348,10 @@ export function EstimateWizard({
               exit={{ opacity: 0, x: -14 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
             >
-              <h3 className="font-display text-xl font-extrabold text-[#1B365D]">
+              <h3 className="font-display text-xl font-extrabold text-[#061E49]">
                 Select Interior Spaces
               </h3>
-              <p className="mt-1 text-xs text-[#475569]">
+              <p className="mt-1 text-xs text-[#53647A]">
                 Pick all rooms you want included ({spaces.length} selected).
               </p>
 
@@ -366,14 +366,14 @@ export function EstimateWizard({
                       onClick={() => toggleSpace(item.id)}
                       className={`relative flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-all active:scale-[0.97] ${
                         selected
-                          ? "border-[#1B365D] bg-[#1B365D]/[0.06] text-[#1B365D] shadow-xs"
-                          : "border-[#E4DDD2] bg-[#FAF7F2]/60 text-[#475569] hover:border-[#1B365D]/40"
+                          ? "border-[#061E49] bg-[#061E49]/[0.06] text-[#061E49] shadow-xs"
+                          : "border-[#E4DDD2] bg-[#FEFAF7]/60 text-[#53647A] hover:border-[#061E49]/40"
                       }`}
                     >
                       <span
                         className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                           selected
-                            ? "border-[#1B365D] bg-[#1B365D] text-white"
+                            ? "border-[#061E49] bg-[#061E49] text-white"
                             : "border-[#E0D9CE] bg-white text-[#C5A059]"
                         }`}
                       >
@@ -381,7 +381,7 @@ export function EstimateWizard({
                       </span>
                       <span className="text-xs font-bold leading-tight">{item.label}</span>
                       {selected ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#D63B2F]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#91472E]">
                           <Check className="h-3 w-3" /> Selected
                         </span>
                       ) : (
@@ -395,7 +395,7 @@ export function EstimateWizard({
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
+                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#061E49] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
               >
                 Next
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -412,10 +412,10 @@ export function EstimateWizard({
               exit={{ opacity: 0, x: -14 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
             >
-              <h3 className="font-display text-xl font-extrabold text-[#1B365D]">
+              <h3 className="font-display text-xl font-extrabold text-[#061E49]">
                 Project Scope &amp; Timeline
               </h3>
-              <p className="mt-1 text-xs text-[#475569]">
+              <p className="mt-1 text-xs text-[#53647A]">
                 Tell us the work focus and when you expect handover so we can plan cleanly.
               </p>
 
@@ -429,8 +429,8 @@ export function EstimateWizard({
                       onClick={() => setProjectScope(s)}
                       className={`rounded-2xl border px-4 py-3.5 text-center text-xs font-bold transition-all active:scale-[0.98] ${
                         active
-                          ? "border-[#1B365D] bg-[#1B365D] text-white shadow-xs"
-                          : "border-[#E4DDD2] bg-[#FAF7F2]/60 text-[#1B365D] hover:border-[#1B365D]/45"
+                          ? "border-[#061E49] bg-[#061E49] text-white shadow-xs"
+                          : "border-[#E4DDD2] bg-[#FEFAF7]/60 text-[#061E49] hover:border-[#061E49]/45"
                       }`}
                     >
                       {s}
@@ -440,8 +440,8 @@ export function EstimateWizard({
               </div>
 
               <div className="mt-6">
-                <p className="text-xs font-bold text-[#1B365D]">Handover / Possession Stage</p>
-                <div className="no-scrollbar mt-2 inline-flex w-fit max-w-full overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
+                <p className="text-xs font-bold text-[#061E49]">Handover / Possession Stage</p>
+                <div className="no-scrollbar mt-2 inline-flex w-fit max-w-full overflow-x-auto rounded-full border border-[#061E49]/10 bg-[#F1ECE3] p-1">
                   {POSSESSION.map((p) => {
                     const active = possession === p;
                     return (
@@ -450,14 +450,14 @@ export function EstimateWizard({
                         type="button"
                         onClick={() => setPossession(p)}
                         className={`relative h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold transition ${
-                          active ? "text-white" : "text-[#1B365D]/75 hover:text-[#1B365D]"
+                          active ? "text-white" : "text-[#061E49]/75 hover:text-[#061E49]"
                         }`}
                       >
                         {active && (
                           <motion.span
                             layoutId="wizardPossessionPill"
                             transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                            className="absolute inset-0 rounded-full bg-[#1B365D] shadow-xs"
+                            className="absolute inset-0 rounded-full bg-[#061E49] shadow-xs"
                           />
                         )}
                         <span className="relative z-10">{p}</span>
@@ -470,7 +470,7 @@ export function EstimateWizard({
               <button
                 type="button"
                 onClick={() => setStep(5)}
-                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
+                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#061E49] text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
               >
                 Continue to Contact Details
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -487,7 +487,7 @@ export function EstimateWizard({
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="rounded-2xl bg-[#1B365D] p-5 text-white shadow-sm">
+              <div className="rounded-2xl bg-[#061E49] p-5 text-white shadow-sm">
                 <p className="text-[11px] font-bold tracking-wider text-[#F5D692] uppercase">
                   Custom Quote Brief Ready
                 </p>
@@ -502,10 +502,10 @@ export function EstimateWizard({
               {submitted ? (
                 <div className="py-6 text-center">
                   <CheckCircle2 className="mx-auto h-11 w-11 text-[#1F7A4D]" />
-                  <h4 className="mt-3 font-display text-xl font-bold text-[#1B365D]">
+                  <h4 className="mt-3 font-display text-xl font-bold text-[#061E49]">
                     Your brief is ready to send!
                   </h4>
-                  <p className="mt-1.5 text-sm text-[#475569]">
+                  <p className="mt-1.5 text-sm text-[#53647A]">
                     Tap below to share these details directly with Nagaraj on WhatsApp for a custom room-wise quote.
                   </p>
                   <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -513,7 +513,7 @@ export function EstimateWizard({
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1B365D]"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#061E49]"
                     >
                       <WhatsAppSvg className="h-4.5 w-4.5" />
                       Send on WhatsApp
@@ -521,7 +521,7 @@ export function EstimateWizard({
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="inline-flex h-11 items-center rounded-full border border-[#1B365D]/20 px-5 text-sm font-semibold text-[#1B365D]"
+                      className="inline-flex h-11 items-center rounded-full border border-[#061E49]/20 px-5 text-sm font-semibold text-[#061E49]"
                     >
                       Edit Details
                     </button>
@@ -529,7 +529,7 @@ export function EstimateWizard({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
-                  <p className="text-center text-xs font-semibold text-[#475569]">
+                  <p className="text-center text-xs font-semibold text-[#53647A]">
                     Where should we send your custom room-wise quote?
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -539,7 +539,7 @@ export function EstimateWizard({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name *"
-                      className="w-full rounded-xl border border-[#D8D1C6] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#1B365D] focus-visible:ring-2 focus-visible:ring-[#1B365D]/30"
+                      className="w-full rounded-xl border border-[#D8D1C6] bg-[#FEFAF7] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#061E49] focus-visible:ring-2 focus-visible:ring-[#061E49]/30"
                     />
                     <input
                       type="tel"
@@ -547,36 +547,36 @@ export function EstimateWizard({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="WhatsApp / Mobile (10 digits) *"
-                      className="w-full rounded-xl border border-[#D8D1C6] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#1B365D] focus-visible:ring-2 focus-visible:ring-[#1B365D]/30"
+                      className="w-full rounded-xl border border-[#D8D1C6] bg-[#FEFAF7] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#061E49] focus-visible:ring-2 focus-visible:ring-[#061E49]/30"
                     />
                   </div>
                   {phoneError && (
-                    <p className="text-xs font-medium text-[#D63B2F]">{phoneError}</p>
+                    <p className="text-xs font-medium text-[#91472E]">{phoneError}</p>
                   )}
                   <input
                     type="text"
                     value={society}
                     onChange={(e) => setSociety(e.target.value)}
                     placeholder="Apartment / Locality (e.g. Brigade Seven Gardens, JP Nagar)"
-                    className="w-full rounded-xl border border-[#D8D1C6] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#1B365D] focus-visible:ring-2 focus-visible:ring-[#1B365D]/30"
+                    className="w-full rounded-xl border border-[#D8D1C6] bg-[#FEFAF7] px-4 py-2.5 text-sm text-[#1B2028] placeholder:text-[#64748B] outline-none focus-visible:border-[#061E49] focus-visible:ring-2 focus-visible:ring-[#061E49]/30"
                   />
 
                   <button
                     type="submit"
-                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98]"
+                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#061E49] px-6 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98]"
                   >
                     <WhatsAppSvg className="h-4.5 w-4.5 text-[#25D366]" />
                     Get Custom Quote on WhatsApp
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
 
-                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 text-[11px] font-semibold text-[#475569]">
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 text-[11px] font-semibold text-[#53647A]">
                     <span className="inline-flex items-center gap-1">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#1B365D]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#061E49]" />
                       10-Yr Warranty
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Hammer className="h-3.5 w-3.5 text-[#1B365D]" />
+                      <Hammer className="h-3.5 w-3.5 text-[#061E49]" />
                       Transparent BOQ
                     </span>
                     <span>Direct Supervision by Nagaraj</span>

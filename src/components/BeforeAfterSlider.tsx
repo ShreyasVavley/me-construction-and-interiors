@@ -38,7 +38,7 @@ export function BeforeAfterSlider({
       }}
       onPointerUp={() => setDragging(false)}
       onPointerCancel={() => setDragging(false)}
-      className="relative h-64 w-full touch-none select-none overflow-hidden bg-[#1B365D] cursor-ew-resize"
+      className="relative h-64 w-full touch-none select-none overflow-hidden bg-[#061E49] cursor-ew-resize"
       aria-label={`Before and after comparison for ${alt}`}
     >
       {/* After (Finished interior full color) */}
@@ -77,7 +77,7 @@ export function BeforeAfterSlider({
       <span className="pointer-events-none absolute top-3.5 left-3.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase backdrop-blur-sm">
         Before
       </span>
-      <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#1B365D] uppercase shadow-xs">
+      <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#061E49] uppercase shadow-xs">
         After
       </span>
 
@@ -86,7 +86,7 @@ export function BeforeAfterSlider({
         className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)]"
         style={{ left: `${percent}%` }}
       >
-        <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#1B365D] bg-white text-[#1B365D] shadow-md">
+        <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#061E49] bg-white text-[#061E49] shadow-md">
           <ChevronLeft className="h-3.5 w-3.5 -mr-0.5" />
           <ChevronRight className="h-3.5 w-3.5 -ml-0.5" />
         </div>

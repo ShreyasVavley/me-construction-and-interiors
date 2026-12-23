@@ -226,7 +226,7 @@ export default function WardrobeStudy3D({
     // Minimalist Study Chair
     const chairSeat = new THREE.Mesh(
       new THREE.BoxGeometry(0.48, 0.06, 0.46),
-      new THREE.MeshStandardMaterial({ color: "#123061", roughness: 0.75 })
+      new THREE.MeshStandardMaterial({ color: "#061E49", roughness: 0.75 })
     );
     chairSeat.position.set(0.82, 0.46, 0.2);
     chairSeat.castShadow = true;
@@ -234,7 +234,7 @@ export default function WardrobeStudy3D({
 
     const chairBack = new THREE.Mesh(
       new THREE.BoxGeometry(0.48, 0.44, 0.06),
-      new THREE.MeshStandardMaterial({ color: "#123061", roughness: 0.75 })
+      new THREE.MeshStandardMaterial({ color: "#061E49", roughness: 0.75 })
     );
     chairBack.position.set(0.82, 0.72, 0.4);
     chairBack.castShadow = true;
@@ -251,7 +251,7 @@ export default function WardrobeStudy3D({
     // Desk lamp with warm emissive glow
     const lampShade = new THREE.Mesh(
       new THREE.ConeGeometry(0.11, 0.14, 16),
-      new THREE.MeshStandardMaterial({ color: "#D63B2F", emissive: "#FF845C", emissiveIntensity: 0.35 })
+      new THREE.MeshStandardMaterial({ color: "#91472E", emissive: "#FF845C", emissiveIntensity: 0.35 })
     );
     lampShade.position.set(1.42, 1.12, -0.58);
     root.add(lampShade);
@@ -335,23 +335,23 @@ export default function WardrobeStudy3D({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-      <div className="relative h-[380px] overflow-hidden rounded-3xl border border-[#E7E2DA] bg-[#F3EFE8] sm:h-[440px]">
+      <div className="relative h-[380px] overflow-hidden rounded-3xl border border-[#E5D6C4] bg-[#F3EFE8] sm:h-[440px]">
         <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
-        <div className="pointer-events-none absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#123061] shadow-sm backdrop-blur">
+        <div className="pointer-events-none absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#061E49] shadow-sm backdrop-blur">
           Loft Wardrobe &amp; Integrated Study Unit
         </div>
         <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-medium text-[#5E6673] backdrop-blur">
-          <RotateCw className="h-3.5 w-3.5 text-[#123061]" />
+          <RotateCw className="h-3.5 w-3.5 text-[#061E49]" />
           Toggle doors to inspect interior shelves
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-3xl border border-[#E7E2DA] bg-white p-6">
+      <div className="flex flex-col justify-between rounded-3xl border border-[#E5D6C4] bg-white p-6">
         <div>
-          <p className="text-xs font-bold tracking-wider text-[#D63B2F] uppercase">
+          <p className="text-xs font-bold tracking-wider text-[#91472E] uppercase">
             Bedroom Storage Preview
           </p>
-          <h3 className="mt-1 font-display text-2xl font-bold text-[#123061]">{preset.name}</h3>
+          <h3 className="mt-1 font-display text-2xl font-bold text-[#061E49]">{preset.name}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#5E6673]">
             Floor-to-ceiling loft wardrobes paired with a matching work-from-home study nook and brushed brass hardware.
           </p>
@@ -364,8 +364,8 @@ export default function WardrobeStudy3D({
                 onClick={() => setPreset(p)}
                 className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
                   p.id === preset.id
-                    ? "border-[#123061] bg-[#123061]/5"
-                    : "border-[#E7E2DA] hover:border-[#123061]/40"
+                    ? "border-[#061E49] bg-[#061E49]/5"
+                    : "border-[#E5D6C4] hover:border-[#061E49]/40"
                 }`}
               >
                 <span className="text-sm font-semibold text-[#1B2028]">{p.name}</span>
@@ -380,7 +380,7 @@ export default function WardrobeStudy3D({
           <button
             type="button"
             onClick={() => setDoorsOpen((v) => !v)}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#123061] bg-[#FAF8F5] px-4 py-2.5 text-sm font-semibold text-[#123061] transition hover:bg-[#123061]/10"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#061E49] bg-[#FEFAF7] px-4 py-2.5 text-sm font-semibold text-[#061E49] transition hover:bg-[#061E49]/10"
           >
             {doorsOpen ? <DoorClosed className="h-4 w-4" /> : <DoorOpen className="h-4 w-4" />}
             {doorsOpen ? "Close Wardrobe Doors" : "Open Wardrobe Doors"}
@@ -390,7 +390,7 @@ export default function WardrobeStudy3D({
         <button
           type="button"
           onClick={() => onSelectPresetForQuote?.(`Wardrobe & Study Unit (${preset.name})`)}
-          className="mt-6 w-full rounded-xl bg-[#123061] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0B1F40]"
+          className="mt-6 w-full rounded-xl bg-[#061E49] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#041432]"
         >
           Include in My Home Quote
         </button>

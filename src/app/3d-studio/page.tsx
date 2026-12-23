@@ -14,7 +14,7 @@ export default function Studio3DPage() {
     <PageEnter>
       <Suspense
         fallback={
-          <div className="flex min-h-[60vh] items-center justify-center text-sm font-semibold text-[#1B365D]">
+          <div className="flex min-h-[60vh] items-center justify-center text-sm font-semibold text-[#061E49]">
             Loading Interactive 3D Studio…
           </div>
         }

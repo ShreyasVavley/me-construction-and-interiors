@@ -14,7 +14,7 @@ const ModularKitchen3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E7E1D8] bg-[#F3EFE8] text-sm font-medium text-[#1B365D]">
+      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E5D6C4] bg-[#F3EFE8] text-sm font-medium text-[#061E49]">
         Loading Interactive Modular Kitchen…
       </div>
     ),
@@ -26,7 +26,7 @@ const WardrobeStudy3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E7E1D8] bg-[#F3EFE8] text-sm font-medium text-[#1B365D]">
+      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E5D6C4] bg-[#F3EFE8] text-sm font-medium text-[#061E49]">
         Loading Wardrobe &amp; Study Unit…
       </div>
     ),
@@ -38,7 +38,7 @@ const DollhouseFloorplan3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E7E1D8] bg-[#EFECE6] text-sm font-medium text-[#1B365D]">
+      <div className="flex h-[420px] items-center justify-center rounded-3xl border border-[#E5D6C4] bg-[#EFECE6] text-sm font-medium text-[#061E49]">
         Loading Apartment Dollhouse…
       </div>
     ),
@@ -68,19 +68,19 @@ export function Studio3DView() {
     <section className="w-full px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
         <div className="max-w-2xl">
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#1B365D]/8 px-3 text-[11px] font-bold tracking-wide text-[#D63B2F] uppercase">
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#061E49]/8 px-3 text-[11px] font-bold tracking-wide text-[#91472E] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             Interactive 3D Studio
           </span>
-          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1B365D] sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#061E49] sm:text-4xl">
             Try finishes before we build.
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-[#475569]">
+          <p className="mt-2 text-base leading-relaxed text-[#53647A]">
             Rotate the room, compare laminate shades, test under-cabinet lighting, and open wardrobe doors directly in your browser.
           </p>
         </div>
 
-        <div className="no-scrollbar inline-flex w-fit max-w-full flex-nowrap overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
+        <div className="no-scrollbar inline-flex w-fit max-w-full flex-nowrap overflow-x-auto rounded-full border border-[#061E49]/10 bg-[#F1ECE3] p-1">
           {(
             [
               ["kitchen", "Modular Kitchen"],
@@ -95,14 +95,14 @@ export function Studio3DView() {
                 type="button"
                 onClick={() => setStudioTab(id)}
                 className={`relative inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-all ${
-                  active ? "text-white" : "text-[#1B365D]/75 hover:text-[#1B365D]"
+                  active ? "text-white" : "text-[#061E49]/75 hover:text-[#061E49]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="studioPageTab"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-[#1B365D] shadow-sm"
+                    className="absolute inset-0 rounded-full bg-[#061E49] shadow-sm"
                   />
                 )}
                 <span className="relative z-10">{label}</span>
@@ -139,18 +139,18 @@ export function Studio3DView() {
       <HardwareWarrantyBar />
 
       {/* Clean Custom Quote CTA Strip (No Hardcoded Prices) */}
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#1B365D]/12 bg-white p-6 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#061E49]/12 bg-white p-6 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#1B365D]">
+          <h2 className="font-display text-lg font-bold text-[#061E49]">
             Like this layout or finish?
           </h2>
-          <p className="mt-0.5 text-sm text-[#475569]">
+          <p className="mt-0.5 text-sm text-[#53647A]">
             Share your floor plan and we&apos;ll send a tailored room-wise quote on WhatsApp.
           </p>
         </div>
         <Link
           href="/quote"
-          className="group inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#11233E]"
+          className="group inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#061E49] px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#041432]"
         >
           Request a Custom Quote
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

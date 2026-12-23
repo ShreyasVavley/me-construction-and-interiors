@@ -98,16 +98,16 @@ export default function DollhouseFloorplan3D({
     dir.castShadow = true;
     scene.add(dir);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: "#FAF8F5", roughness: 0.8 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: "#FEFAF7", roughness: 0.8 });
     const slabMat = new THREE.MeshStandardMaterial({ color: "#D6CEC2", roughness: 0.85 });
     const livingFloor = new THREE.MeshStandardMaterial({ color: "#E4DDD2", roughness: 0.7 });
     const woodFloor = new THREE.MeshStandardMaterial({ color: "#C8A988", roughness: 0.65 });
     const kitchenFloor = new THREE.MeshStandardMaterial({ color: "#D8E1E4", roughness: 0.55 });
-    const navyMat = new THREE.MeshStandardMaterial({ color: "#123061", roughness: 0.7 });
+    const navyMat = new THREE.MeshStandardMaterial({ color: "#061E49", roughness: 0.7 });
     const tealMat = new THREE.MeshStandardMaterial({ color: "#2E6F7E", roughness: 0.5 });
     const oakMat = new THREE.MeshStandardMaterial({ color: "#B58B61", roughness: 0.6 });
     const bedMat = new THREE.MeshStandardMaterial({ color: "#ECEAE4", roughness: 0.9 });
-    const redMat = new THREE.MeshStandardMaterial({ color: "#D63B2F", roughness: 0.45 });
+    const redMat = new THREE.MeshStandardMaterial({ color: "#91472E", roughness: 0.45 });
 
     const root = new THREE.Group();
     scene.add(root);
@@ -184,7 +184,7 @@ export default function DollhouseFloorplan3D({
     const rail = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.05, 0.05), railMat);
     rail.position.set(-1.5, 0.86, 2.52);
     root.add(rail);
-    const wireMat = new THREE.LineBasicMaterial({ color: "#123061", transparent: true, opacity: 0.35 });
+    const wireMat = new THREE.LineBasicMaterial({ color: "#061E49", transparent: true, opacity: 0.35 });
     for (let i = 0; i < 12; i++) {
       const x = -2.6 + i * 0.2;
       const pts = [new THREE.Vector3(x, 0.12, 2.52), new THREE.Vector3(x, 0.86, 2.52)];
@@ -262,35 +262,35 @@ export default function DollhouseFloorplan3D({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-      <div className="relative h-[380px] overflow-hidden rounded-3xl border border-[#E7E2DA] bg-[#EFECE6] sm:h-[440px]">
+      <div className="relative h-[380px] overflow-hidden rounded-3xl border border-[#E5D6C4] bg-[#EFECE6] sm:h-[440px]">
         <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
-        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#1B365D] shadow-sm backdrop-blur">
-          <span className="h-2 w-2 rounded-full bg-[#D63B2F]" />
+        <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#061E49] shadow-sm backdrop-blur">
+          <span className="h-2 w-2 rounded-full bg-[#91472E]" />
           <span>
             {bhk} Cutaway · {bhk === "2BHK" ? "2 Bedrooms + Living + Kitchen" : "3 Bedrooms + Living + Kitchen"}
           </span>
         </div>
         <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-medium text-[#5E6673] backdrop-blur">
-          <RotateCw className="h-3.5 w-3.5 text-[#123061]" />
+          <RotateCw className="h-3.5 w-3.5 text-[#061E49]" />
           Rotate to view rooms &amp; invisible balcony net
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-3xl border border-[#E7E2DA] bg-white p-6">
+      <div className="flex flex-col justify-between rounded-3xl border border-[#E5D6C4] bg-white p-6">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#D63B2F] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#91472E] uppercase">
               <Layers className="h-3.5 w-3.5" />
               Layout Explorer
             </span>
-            <div className="inline-flex rounded-full border border-[#E7E2DA] bg-[#FAF8F5] p-0.5">
+            <div className="inline-flex rounded-full border border-[#E5D6C4] bg-[#FEFAF7] p-0.5">
               {(["2BHK", "3BHK"] as const).map((type) => (
                 <button
                   key={type}
                   type="button"
                   onClick={() => setBhk(type)}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                    bhk === type ? "bg-[#123061] text-white" : "text-[#5E6673]"
+                    bhk === type ? "bg-[#061E49] text-white" : "text-[#5E6673]"
                   }`}
                 >
                   {type}
@@ -299,7 +299,7 @@ export default function DollhouseFloorplan3D({
             </div>
           </div>
 
-          <h3 className="mt-3 font-display text-2xl font-bold text-[#123061]">
+          <h3 className="mt-3 font-display text-2xl font-bold text-[#061E49]">
             {selectedRoom.name}
           </h3>
           <p className="mt-1 text-xs font-semibold text-[#C5A059]">
@@ -309,7 +309,7 @@ export default function DollhouseFloorplan3D({
           <ul className="mt-4 space-y-2">
             {selectedRoom.highlights.map((h) => (
               <li key={h} className="flex items-center gap-2 text-sm text-[#1B2028]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#123061]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#061E49]" />
                 {h}
               </li>
             ))}
@@ -323,23 +323,23 @@ export default function DollhouseFloorplan3D({
                 onClick={() => setSelectedRoom(r)}
                 className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
                   selectedRoom.id === r.id
-                    ? "border-[#1B365D] bg-[#1B365D] text-white"
-                    : "border-[#E7E2DA] bg-[#FAF7F2] text-[#1B2028] hover:border-[#1B365D]/50"
+                    ? "border-[#061E49] bg-[#061E49] text-white"
+                    : "border-[#E5D6C4] bg-[#FEFAF7] text-[#1B2028] hover:border-[#061E49]/50"
                 }`}
               >
                 {r.name}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[11px] font-medium text-[#475569]">
-            Active layout: <strong className="text-[#1B365D]">{bhk}</strong>
+          <p className="mt-3 text-[11px] font-medium text-[#53647A]">
+            Active layout: <strong className="text-[#061E49]">{bhk}</strong>
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => onSelectPresetForQuote?.(`${bhk} Full Home (${selectedRoom.name})`)}
-          className="mt-6 w-full rounded-xl bg-[#123061] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0B1F40]"
+          className="mt-6 w-full rounded-xl bg-[#061E49] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#041432]"
         >
           Request {bhk} Package Estimate
         </button>

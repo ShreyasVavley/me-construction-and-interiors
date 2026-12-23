@@ -80,13 +80,13 @@ export const KITCHEN_PRESETS: KitchenPreset[] = [
     id: "royal-navy-brass",
     name: "ME Navy & Brass",
     description: "Signature deep navy inspired by the ME Construction & Interiors brand emblem.",
-    upperColor: "#FAF8F5",
-    lowerColor: "#123061",
+    upperColor: "#FEFAF7",
+    lowerColor: "#061E49",
     counterColor: "#ECEBE7",
     backsplashColor: "#E8E3DC",
     hardwareColor: "#C5A059",
-    swatchUpper: "#FAF8F5",
-    swatchLower: "#123061",
+    swatchUpper: "#FEFAF7",
+    swatchLower: "#061E49",
   },
 ];
 
@@ -121,7 +121,7 @@ export const WARDROBE_PRESETS: WardrobePreset[] = [
     name: "Teal Frost & Cream",
     bodyColor: "#F4F1EC",
     doorColor: "#3B7A8C",
-    loftColor: "#FAF8F5",
+    loftColor: "#FEFAF7",
     deskColor: "#B58B61",
   },
 ];
@@ -232,8 +232,8 @@ export const PROJECTS = [
     config: "3 BHK",
     room: "Living & TV",
     date: "Mar 2026",
-    accent: "#1B365D",
-    gradient: "from-[#1B365D] via-[#284D8C] to-[#0E2247]",
+    accent: "#061E49",
+    gradient: "from-[#061E49] via-[#284D8C] to-[#0E2247]",
     image: "/media/3bhk-sliding-wardrobe-1.jpg",
     summary:
       "Marble-panel TV unit with brass inlay, tall backlit glass display tower, floating white console, and warm cove POP ceiling.",

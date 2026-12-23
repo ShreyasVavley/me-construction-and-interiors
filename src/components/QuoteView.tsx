@@ -18,26 +18,26 @@ export function QuoteView() {
     <section className="w-full px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#1B365D]/8 px-3 text-[11px] font-bold tracking-wide text-[#D63B2F] uppercase">
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#061E49]/8 px-3 text-[11px] font-bold tracking-wide text-[#91472E] uppercase">
             Get Your Quote
           </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#1B365D] sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#061E49] sm:text-4xl">
             Planning a 2, 3, or 4 BHK in Bengaluru?
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#475569]">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#53647A]">
             Share your floor plan or apartment details. We&apos;ll walk through your requirements and send a custom room-wise quote on WhatsApp—no pushy sales calls.
           </p>
 
-          <div className="mt-8 space-y-4 rounded-3xl border border-[#E7E1D8] bg-white p-6">
-            <h2 className="font-display text-base font-bold text-[#1B365D]">
+          <div className="mt-8 space-y-4 rounded-3xl border border-[#E5D6C4] bg-white p-6">
+            <h2 className="font-display text-base font-bold text-[#061E49]">
               Direct Contact &amp; Service Areas
             </h2>
-            <div className="space-y-3 text-sm text-[#475569]">
+            <div className="space-y-3 text-sm text-[#53647A]">
               <a
                 href={SITE_CONFIG.buildTelUrl()}
-                className="flex items-center gap-2.5 font-semibold text-[#1B365D] hover:underline"
+                className="flex items-center gap-2.5 font-semibold text-[#061E49] hover:underline"
               >
-                <Phone className="h-4 w-4 text-[#D63B2F]" />
+                <Phone className="h-4 w-4 text-[#91472E]" />
                 {SITE_CONFIG.phoneDisplay}
               </a>
               <a
@@ -53,13 +53,13 @@ export function QuoteView() {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 font-semibold text-[#1B365D] hover:text-[#D63B2F]"
+                className="flex items-center gap-2.5 font-semibold text-[#061E49] hover:text-[#91472E]"
               >
                 <InstagramIcon className="h-4 w-4" />
                 {SITE_CONFIG.instagramHandle}
               </a>
               <p className="flex items-start gap-2.5 border-t border-[#EFEAE2] pt-2 text-xs leading-relaxed">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D63B2F]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#91472E]" />
                 <span>
                   South Bengaluru — Kanakapura Road, Banashankari, JP Nagar, Whitefield, Vijayanagar &amp; nearby areas (Pin 560016).
                 </span>

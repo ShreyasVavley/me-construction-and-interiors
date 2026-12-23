@@ -22,7 +22,7 @@ const WA_DEFAULT_URL =
   "https://wa.me/91XXXXXXXXXX?text=Hi%20Nagaraj%2C%20I%27d%20like%20an%20estimate%20for%20my%20home%20interiors.";
 
 const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]/30 focus-visible:ring-offset-2";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#061E49]/30 focus-visible:ring-offset-2";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -38,10 +38,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <ScrollProgressRuler />
 
         {/* Shared Sticky Header */}
-        <header className="sticky top-0 z-50 w-full border-b border-[#E7E1D8]/90 bg-[#FAF7F2]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-50 w-full border-b border-[#E5D6C4]/90 bg-[#FEFAF7]/95 backdrop-blur-md">
           <div className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
             <Link href="/" className={`flex shrink-0 items-center rounded-lg py-0.5 ${FOCUS_RING}`} aria-label="ME Construction & Interiors — Home">
-              <BrandLogo variant="full" theme="navy" height={40} />
+              {/* Mobile: official 'me' wordmark (min 48px wide per brand guide); Desktop: full logo */}
+              <BrandLogo variant="mark" theme="navy" height={28} className="sm:hidden" />
+              <BrandLogo variant="full" theme="navy" height={48} className="hidden sm:block" />
             </Link>
 
             <nav className="hidden items-center gap-6 lg:flex">
@@ -53,8 +55,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     className={`relative whitespace-nowrap rounded-md px-1.5 py-1 text-sm font-semibold transition-colors ${FOCUS_RING} ${
                       active
-                        ? "text-[#1B365D]"
-                        : "text-[#475569] hover:text-[#1B365D]"
+                        ? "text-[#061E49]"
+                        : "text-[#53647A] hover:text-[#061E49]"
                     }`}
                   >
                     {item.label}
@@ -62,7 +64,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       <motion.span
                         layoutId="headerActiveNav"
                         transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                        className="absolute right-1.5 -bottom-0.5 left-1.5 h-[2px] rounded-full bg-[#D63B2F]"
+                        className="absolute right-1.5 -bottom-0.5 left-1.5 h-[2px] rounded-full bg-[#91472E]"
                       />
                     )}
                   </Link>
@@ -75,14 +77,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8D1C6] bg-white text-[#1B365D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B365D] active:scale-[0.97] ${FOCUS_RING}`}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8D1C6] bg-white text-[#061E49] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#061E49] active:scale-[0.97] ${FOCUS_RING}`}
                 aria-label="Instagram"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
               <Link
                 href="/quote"
-                className={`group inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-full bg-[#1B365D] px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(27,54,93,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#11233E] active:scale-[0.98] ${FOCUS_RING}`}
+                className={`group inline-flex h-10 whitespace-nowrap items-center gap-2 rounded-full bg-[#061E49] px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(27,54,93,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#041432] active:scale-[0.98] ${FOCUS_RING}`}
               >
                 Get a Free Quote
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -92,7 +94,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8D1C6] bg-white text-[#1B365D] transition active:scale-[0.97] md:hidden ${FOCUS_RING}`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8D1C6] bg-white text-[#061E49] transition active:scale-[0.97] md:hidden ${FOCUS_RING}`}
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -100,7 +102,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {mobileMenuOpen && (
-            <div className="border-t border-[#E7E1D8] bg-white px-6 py-4 md:hidden">
+            <div className="border-t border-[#E5D6C4] bg-white px-6 py-4 md:hidden">
               <div className="flex flex-col gap-1.5">
                 {[
                   { label: "Home", href: "/" },
@@ -115,8 +117,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
                         active
-                          ? "bg-[#1B365D] text-white"
-                          : "text-[#1B365D] hover:bg-[#FAF7F2]"
+                          ? "bg-[#061E49] text-white"
+                          : "text-[#061E49] hover:bg-[#FEFAF7]"
                       }`}
                     >
                       {item.label}
@@ -132,14 +134,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 w-full">{children}</main>
 
         {/* Shared 4-Column Professional Footer */}
-        <footer className="w-full border-t border-[#1B365D]/10 bg-[#F4EFE6]">
+        <footer className="w-full border-t border-[#061E49]/10 bg-[#F4EFE6]">
           <div className="w-full px-4 py-14 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <Link href="/" className={`inline-flex items-center rounded-lg ${FOCUS_RING}`} aria-label="ME Construction & Interiors">
-                  <BrandLogo variant="full" theme="navy" height={48} />
+                  <BrandLogo variant="full" theme="navy" height={58} />
                 </Link>
-                <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#475569]">
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#53647A]">
                   Civil work, modular kitchens, and complete home interiors across Bengaluru. Supervised directly on-site by Nagaraj.
                 </p>
                 <div className="mt-5 flex items-center gap-3">
@@ -148,7 +150,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1B365D]/15 bg-white text-[#1B365D] transition-all hover:-translate-y-0.5 hover:border-[#1B365D] hover:bg-[#1B365D] hover:text-white ${FOCUS_RING}`}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#061E49]/15 bg-white text-[#061E49] transition-all hover:-translate-y-0.5 hover:border-[#061E49] hover:bg-[#061E49] hover:text-white ${FOCUS_RING}`}
                   >
                     <InstagramIcon className="h-4 w-4" />
                   </a>
@@ -157,7 +159,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp"
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/30 bg-[#25D366] text-white transition-all hover:-translate-y-0.5 hover:border-[#1B365D] hover:bg-[#1B365D] ${FOCUS_RING}`}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#25D366]/30 bg-[#25D366] text-white transition-all hover:-translate-y-0.5 hover:border-[#061E49] hover:bg-[#061E49] ${FOCUS_RING}`}
                   >
                     <WhatsAppIcon className="h-5 w-5" />
                   </a>
@@ -165,13 +167,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="lg:col-span-2">
-                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#1B365D] uppercase">
+                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Explore
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#475569]">
+                <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#53647A]">
                   {NAV_LINKS.map((item) => (
                     <li key={item.href}>
-                      <Link href={item.href} className={`transition-colors hover:text-[#1B365D] ${FOCUS_RING}`}>
+                      <Link href={item.href} className={`transition-colors hover:text-[#061E49] ${FOCUS_RING}`}>
                         {item.label}
                       </Link>
                     </li>
@@ -180,10 +182,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="lg:col-span-3">
-                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#1B365D] uppercase">
+                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Services
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#475569]">
+                <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#53647A]">
                   {[
                     "Modular Kitchens",
                     "Wardrobes & Lofts",
@@ -192,7 +194,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     "Civil & Prep Work",
                   ].map((item) => (
                     <li key={item}>
-                      <Link href="/services" className={`transition-colors hover:text-[#1B365D] ${FOCUS_RING}`}>
+                      <Link href="/services" className={`transition-colors hover:text-[#061E49] ${FOCUS_RING}`}>
                         {item}
                       </Link>
                     </li>
@@ -201,41 +203,41 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="lg:col-span-3">
-                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#1B365D] uppercase">
+                <h3 className="font-display text-xs font-extrabold tracking-wider text-[#061E49] uppercase">
                   Contact &amp; Areas
                 </h3>
-                <div className="mt-4 space-y-2.5 text-sm font-medium text-[#475569]">
+                <div className="mt-4 space-y-2.5 text-sm font-medium text-[#53647A]">
                   <a
                     href={SITE_CONFIG.buildTelUrl()}
-                    className={`flex items-center gap-2 transition-colors hover:text-[#1B365D] ${FOCUS_RING}`}
+                    className={`flex items-center gap-2 transition-colors hover:text-[#061E49] ${FOCUS_RING}`}
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#1B365D]" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#061E49]" />
                     <span>{SITE_CONFIG.phoneDisplay}</span>
                   </a>
                   <a
                     href={WA_DEFAULT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-2 font-semibold text-[#1F7A4D] transition-colors hover:text-[#1B365D] ${FOCUS_RING}`}
+                    className={`flex items-center gap-2 font-semibold text-[#1F7A4D] transition-colors hover:text-[#061E49] ${FOCUS_RING}`}
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                     <span>Chat on WhatsApp</span>
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.emailDisplay}`}
-                    className={`block break-all transition-colors hover:text-[#1B365D] ${FOCUS_RING}`}
+                    className={`block break-all transition-colors hover:text-[#061E49] ${FOCUS_RING}`}
                   >
                     {SITE_CONFIG.emailDisplay}
                   </a>
-                  <p className="pt-1 text-xs leading-relaxed text-[#475569]">
+                  <p className="pt-1 text-xs leading-relaxed text-[#53647A]">
                     South Bengaluru — Kanakapura Road, Banashankari, JP Nagar, Whitefield, Vijayanagar &amp; nearby areas.
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#1B365D]/10 pt-4">
+                <div className="mt-5 border-t border-[#061E49]/10 pt-4">
                   <Link
                     href="/quote"
-                    className={`group inline-flex items-center gap-1.5 text-sm font-bold text-[#1B365D] transition-colors hover:text-[#D63B2F] ${FOCUS_RING}`}
+                    className={`group inline-flex items-center gap-1.5 text-sm font-bold text-[#061E49] transition-colors hover:text-[#91472E] ${FOCUS_RING}`}
                   >
                     Get a Free Quote
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -244,7 +246,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#1B365D]/10 pt-6 text-xs text-[#1B365D]/60 sm:flex-row">
+            <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#061E49]/10 pt-6 text-xs text-[#061E49]/60 sm:flex-row">
               <span>© 2026 ME Construction &amp; Interiors. All rights reserved.</span>
               <span>Bengaluru, Karnataka · Pin 560016</span>
             </div>
@@ -258,20 +260,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Share floor plan on WhatsApp"
-            className={`group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#1B365D] active:scale-[0.97] ${FOCUS_RING}`}
+            className={`group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#061E49] active:scale-[0.97] ${FOCUS_RING}`}
           >
             <WhatsAppIcon className="h-7 w-7" />
-            <span className="pointer-events-none absolute right-full mr-3 w-max rounded-lg bg-[#1B365D] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+            <span className="pointer-events-none absolute right-full mr-3 w-max rounded-lg bg-[#061E49] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
               Share floor plan on WhatsApp
             </span>
           </a>
         </div>
 
         {/* Mobile Sticky Bottom CTA Bar (< md) */}
-        <div className="fixed right-0 bottom-0 left-0 z-50 grid grid-cols-3 border-t border-[#1B365D]/10 bg-[#FAF7F2]/95 px-2 py-2 backdrop-blur-md md:hidden">
+        <div className="fixed right-0 bottom-0 left-0 z-50 grid grid-cols-3 border-t border-[#061E49]/10 bg-[#FEFAF7]/95 px-2 py-2 backdrop-blur-md md:hidden">
           <a
             href={SITE_CONFIG.buildTelUrl()}
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#1B365D] active:bg-[#1B365D]/5"
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#061E49] active:bg-[#061E49]/5"
           >
             <Phone className="h-4 w-4" />
             Call
@@ -287,7 +289,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </a>
           <Link
             href="/quote"
-            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#1B365D] py-1.5 text-[11px] font-bold text-white active:bg-[#11233E]"
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#061E49] py-1.5 text-[11px] font-bold text-white active:bg-[#041432]"
           >
             <ArrowRight className="h-4 w-4" />
             Get Quote

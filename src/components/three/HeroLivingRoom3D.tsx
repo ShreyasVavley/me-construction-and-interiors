@@ -194,7 +194,7 @@ export default function HeroLivingRoom3D() {
       metalness: 0.06,
     });
     const navyFabric = new THREE.MeshStandardMaterial({
-      color: "#123061",
+      color: "#061E49",
       roughness: 0.88,
       metalness: 0.02,
     });
@@ -209,7 +209,7 @@ export default function HeroLivingRoom3D() {
       metalness: 0.9,
     });
     const redAccentMat = new THREE.MeshStandardMaterial({
-      color: "#D63B2F",
+      color: "#91472E",
       roughness: 0.38,
       metalness: 0.08,
       emissive: "#5A120C",
@@ -450,7 +450,7 @@ export default function HeroLivingRoom3D() {
     const lampShade = new THREE.Mesh(
       new THREE.CylinderGeometry(0.14, 0.24, 0.32, 24, 1, false),
       new THREE.MeshStandardMaterial({
-        color: "#D63B2F",
+        color: "#91472E",
         emissive: "#FF6B4A",
         emissiveIntensity: 0.32,
         roughness: 0.45,
@@ -583,7 +583,7 @@ export default function HeroLivingRoom3D() {
     return (
       <div className="flex h-full w-full items-center justify-center rounded-3xl bg-[#EFECE6] p-8 text-center">
         <div>
-          <p className="font-display text-lg font-bold text-[#123061]">3D Living Room Preview</p>
+          <p className="font-display text-lg font-bold text-[#061E49]">3D Living Room Preview</p>
           <p className="mt-2 text-sm text-[#5E6673]">
             WebGL is unavailable on this browser. Please view our portfolio gallery below for real South Bengaluru home interiors.
           </p>
@@ -593,31 +593,31 @@ export default function HeroLivingRoom3D() {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-[#E7E2DA] bg-[#EFECE6] shadow-[0_24px_60px_-20px_rgba(18,48,97,0.18)]">
+    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-[#E5D6C4] bg-[#EFECE6] shadow-[0_24px_60px_-20px_rgba(18,48,97,0.18)]">
       <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
       {/* Top badges — standardized h-8 glass pills */}
       <div className="pointer-events-none absolute top-4 right-4 left-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1B365D]/10 bg-white/90 px-3.5 text-xs font-medium text-[#1B365D] shadow-sm backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-[#D63B2F]" />
+        <div className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md">
+          <span className="h-2 w-2 rounded-full bg-[#91472E]" />
           Interactive 3D Preview
         </div>
-        <div className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1B365D]/10 bg-white/90 px-3.5 text-xs font-medium text-[#1B365D] shadow-sm backdrop-blur-md sm:inline-flex">
+        <div className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md sm:inline-flex">
           Live 3D · Try finishes in real time
         </div>
       </div>
 
       {/* Bottom controls — standardized h-8 pills */}
       <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3">
-        <div className="pointer-events-none hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1B365D]/10 bg-white/90 px-3.5 text-xs font-medium text-[#1B365D] shadow-sm backdrop-blur-md sm:inline-flex">
-          <RotateCw className="h-3.5 w-3.5 text-[#1B365D]" />
+        <div className="pointer-events-none hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md sm:inline-flex">
+          <RotateCw className="h-3.5 w-3.5 text-[#061E49]" />
           Drag to orbit · Scroll to zoom
         </div>
 
         <button
           type="button"
           onClick={() => setNightMode((prev) => !prev)}
-          className="ml-auto inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1B365D] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#11233E]"
+          className="ml-auto inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#061E49] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#041432]"
         >
           {nightMode ? (
             <>

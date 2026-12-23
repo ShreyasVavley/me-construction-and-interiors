@@ -56,7 +56,7 @@ const STYLE_CARDS: ExploreCard[] = [
     tagline: "Bold, balanced contrasts.",
     image: "/media/2bhk-navy-kitchen-1.jpg",
     swatches: [
-      { name: "Deep Navy", color: "#1B365D" },
+      { name: "Deep Navy", color: "#061E49" },
       { name: "Teal Frost", color: "#2E6F7E" },
       { name: "Pure White", color: "#FFFFFF" },
     ],
@@ -95,7 +95,7 @@ const ROOM_CARDS: ExploreCard[] = [
     tagline: "Smart, wipe-clean layouts.",
     image: "/media/2bhk-navy-kitchen-1.jpg",
     swatches: [
-      { name: "Navy Acrylic", color: "#1B365D" },
+      { name: "Navy Acrylic", color: "#061E49" },
       { name: "Quartz Top", color: "#ECEBE7" },
       { name: "LED Brass", color: "#C5A059" },
     ],
@@ -150,23 +150,23 @@ export function ExploreSection({
   return (
     <section
       id="explore"
-      className="w-full border-b border-[#E7E1D8] bg-[#FAF7F2] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="w-full border-b border-[#E5D6C4] bg-[#FEFAF7] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <span className="text-xs font-bold tracking-wider text-[#D63B2F] uppercase">
+          <span className="text-xs font-bold tracking-wider text-[#91472E] uppercase">
             Explore
           </span>
-          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#1B365D] sm:text-4xl">
+          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#061E49] sm:text-4xl">
             Every space. Every style.
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#53647A] sm:text-base">
             Pick a look or room to jump straight into our live 3D Studio with matching finishes.
           </p>
         </div>
 
         {/* Standardized w-fit pill track with layoutId sliding indicator */}
-        <div className="no-scrollbar inline-flex w-fit max-w-full overflow-x-auto rounded-full border border-[#1B365D]/10 bg-[#F1ECE3] p-1">
+        <div className="no-scrollbar inline-flex w-fit max-w-full overflow-x-auto rounded-full border border-[#061E49]/10 bg-[#F1ECE3] p-1">
           {(
             [
               ["style", "By style"],
@@ -179,15 +179,15 @@ export function ExploreSection({
                 key={id}
                 type="button"
                 onClick={() => setMode(id)}
-                className={`relative inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]/30 ${
-                  active ? "text-white" : "text-[#1B365D]/75 hover:text-[#1B365D]"
+                className={`relative inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#061E49]/30 ${
+                  active ? "text-white" : "text-[#061E49]/75 hover:text-[#061E49]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="exploreTogglePill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-[#1B365D] shadow-sm"
+                    className="absolute inset-0 rounded-full bg-[#061E49] shadow-sm"
                   />
                 )}
                 <span className="relative z-10">{label}</span>
@@ -215,7 +215,7 @@ export function ExploreSection({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative aspect-[3/4] w-[76vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#E7E1D8] bg-[#1B365D] text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1B365D]/40 hover:shadow-[0_18px_36px_-18px_rgba(27,54,93,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B365D]/35 md:w-auto md:max-w-none"
+              className="group relative aspect-[3/4] w-[76vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#E5D6C4] bg-[#061E49] text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#061E49]/40 hover:shadow-[0_18px_36px_-18px_rgba(27,54,93,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#061E49]/35 md:w-auto md:max-w-none"
             >
               <img
                 src={card.image}
