@@ -6,6 +6,7 @@ import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ScrollProgressRuler } from "@/components/ScrollProgressRuler";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { SITE_CONFIG } from "@/lib/siteData";
 
@@ -32,7 +33,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FAF7F2] pb-20 text-[#1B2028] md:pb-0">
+      <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#FEFAF7] pb-20 text-[#1B2028] md:pb-0">
+        {/* Global Architectural Scroll Progress Ruler */}
+        <ScrollProgressRuler />
+
         {/* Shared Sticky Header */}
         <header className="sticky top-0 z-50 w-full border-b border-[#E7E1D8]/90 bg-[#FAF7F2]/95 backdrop-blur-md">
           <div className="flex w-full items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">

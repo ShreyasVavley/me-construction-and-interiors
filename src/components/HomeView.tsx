@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Box, ExternalLink, MapPin } from "lucide-react";
+import { ArchitecturalDivider, DraftingCorners, DraftingUnderline } from "@/components/ArchitecturalAccents";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { ExploreSection } from "@/components/ExploreSection";
 import { TrustBentoGrid } from "@/components/TrustBentoGrid";
@@ -64,10 +65,13 @@ export function HomeView() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-display text-4xl font-extrabold tracking-tight text-[#1B365D] sm:text-5xl xl:text-[56px] xl:leading-[1.06]"
+              className="mt-4 font-display text-4xl font-extrabold tracking-tight text-[#061E49] sm:text-5xl xl:text-[56px] xl:leading-[1.06]"
             >
               Your home, built properly{" "}
-              <span className="text-[#D63B2F]">from start to finish.</span>
+              <span className="relative inline-block text-[#91472E]">
+                from start to finish.
+                <DraftingUnderline className="mt-0.5" />
+              </span>
             </motion.h1>
 
             <motion.p
@@ -114,9 +118,12 @@ export function HomeView() {
 
           <motion.div
             style={{ y: hero3DY }}
-            className="h-[340px] w-full min-w-0 max-w-full overflow-hidden will-change-transform sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]"
+            className="relative h-[340px] w-full min-w-0 max-w-full will-change-transform sm:h-[440px] lg:col-span-7 lg:h-[490px] xl:h-[520px]"
           >
-            <HeroLivingRoom3D />
+            <DraftingCorners />
+            <div className="h-full w-full overflow-hidden rounded-3xl">
+              <HeroLivingRoom3D />
+            </div>
           </motion.div>
 
           {/* Full-Width 4-Stat Trust Bar below the 2-col Hero grid */}
@@ -296,7 +303,8 @@ export function HomeView() {
         </div>
 
         {/* Trust & Materials Bento Grid */}
-        <div className="mt-14">
+        <ArchitecturalDivider className="my-12" />
+        <div>
           <div className="mb-6 max-w-xl">
             <span className="text-xs font-bold tracking-wider text-[#D63B2F] uppercase">
               Why Homeowners Choose Us
