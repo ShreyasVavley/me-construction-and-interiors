@@ -49,7 +49,7 @@ export function HomeView() {
     <div className="w-full">
       {/* Hero Section */}
       <section ref={heroRef} className="arch-grid relative w-full border-b border-[#E5D6C4]">
-        <div className="grid w-full grid-cols-1 items-center gap-7 px-4 pt-6 pb-4 sm:px-6 md:pt-8 lg:grid-cols-12 lg:px-8">
+        <div className="grid w-full grid-cols-1 items-center gap-6 px-4 pt-4 pb-3 sm:px-6 md:pt-6 lg:grid-cols-12 lg:px-8">
           <div className="min-w-0 max-w-full lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -116,15 +116,26 @@ export function HomeView() {
             </motion.div>
           </div>
 
-          <motion.div
-            style={{ y: hero3DY }}
-            className="relative h-[340px] w-full min-w-0 max-w-full will-change-transform sm:h-[420px] lg:col-span-7 lg:h-[465px] xl:h-[495px]"
-          >
-            <DraftingCorners />
-            <div className="h-full w-full overflow-hidden rounded-3xl">
-              <HeroLivingRoom3D />
+          <div className="min-w-0 max-w-full lg:col-span-7">
+            <motion.div
+              style={{ y: hero3DY }}
+              className="relative h-[320px] w-full min-w-0 max-w-full will-change-transform sm:h-[395px] lg:h-[430px] xl:h-[460px]"
+            >
+              <DraftingCorners />
+              <div className="h-full w-full overflow-hidden rounded-3xl">
+                <HeroLivingRoom3D />
+              </div>
+            </motion.div>
+            <div className="mt-2.5 flex justify-center lg:justify-end">
+              <Link
+                href="/3d-studio"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#53647A] transition-colors hover:text-[#061E49]"
+              >
+                <span>Drag to orbit · Scroll to zoom · Click to open full 3D Studio</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* Full-Width 4-Stat Trust Bar below the 2-col Hero grid */}
           <motion.div

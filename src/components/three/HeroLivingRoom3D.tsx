@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { Sun, Moon, RotateCw } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 
 /** Generates a soft radial contact-shadow texture so furniture sits grounded on the floor */
 function createContactShadowTexture() {
@@ -163,7 +163,7 @@ export default function HeroLivingRoom3D() {
     controls.minAzimuthAngle = -Math.PI * 0.12;
     controls.maxAzimuthAngle = Math.PI * 0.56;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.35;
+    controls.autoRotateSpeed = 0.28;
     controls.target.set(0.05, 1.1, -0.1);
     controls.update();
 
@@ -242,7 +242,7 @@ export default function HeroLivingRoom3D() {
     });
     const navyFabric = new THREE.MeshStandardMaterial({
       color: "#061E49",
-      roughness: 0.9,
+      roughness: 0.92,
       metalness: 0.02,
     });
     const creamPillowMat = new THREE.MeshStandardMaterial({
@@ -643,6 +643,14 @@ export default function HeroLivingRoom3D() {
     lampLight.position.set(1.95, 1.65, -1.62);
     scene.add(lampLight);
 
+    // Subtle warm vertical wall-washer light beams along TV feature wall
+    const washerLeft = new THREE.PointLight("#FFD599", 0.55, 4.5, 1.6);
+    washerLeft.position.set(-1.3, 2.75, -1.85);
+    scene.add(washerLeft);
+    const washerRight = new THREE.PointLight("#FFD599", 0.55, 4.5, 1.6);
+    washerRight.position.set(1.6, 2.75, -1.85);
+    scene.add(washerRight);
+
     lightingRefs.current.coveLight = coveLight;
     lightingRefs.current.lampLight = lampLight;
 
@@ -668,9 +676,9 @@ export default function HeroLivingRoom3D() {
 
     const clock = new THREE.Clock();
     const bgTargetDay = new THREE.Color("#F1ECE4");
-    const bgTargetNight = new THREE.Color("#101829");
+    const bgTargetNight = new THREE.Color("#1B2A3E");
     const keyColorDay = new THREE.Color("#FFF5E4");
-    const keyColorNight = new THREE.Color("#8EA8D4");
+    const keyColorNight = new THREE.Color("#A8BEDD");
 
     let rafId = 0;
     const animate = () => {
@@ -751,28 +759,19 @@ export default function HeroLivingRoom3D() {
     <div className="relative h-full w-full overflow-hidden rounded-3xl border border-[#E5D6C4] bg-[#F1ECE4] shadow-[0_24px_60px_-20px_rgba(6,30,73,0.18)]">
       <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
-      {/* Top badges — standardized h-8 glass pills */}
-      <div className="pointer-events-none absolute top-4 right-4 left-4 flex flex-wrap items-center justify-between gap-2">
+      {/* Clean magazine-style overlays: ONLY top-left label + bottom-right toggle */}
+      <div className="pointer-events-none absolute top-4 left-4">
         <div className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-[#91472E]" />
-          Interactive 3D Preview
-        </div>
-        <div className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md sm:inline-flex">
-          Live 3D · Try finishes in real time
+          Live 3D · Living Suite
         </div>
       </div>
 
-      {/* Bottom controls — standardized h-8 pills */}
-      <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3">
-        <div className="pointer-events-none hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#061E49]/10 bg-white/90 px-3.5 text-xs font-medium text-[#061E49] shadow-sm backdrop-blur-md sm:inline-flex">
-          <RotateCw className="h-3.5 w-3.5 text-[#061E49]" />
-          Drag to orbit · Scroll to zoom
-        </div>
-
+      <div className="absolute right-4 bottom-4">
         <button
           type="button"
           onClick={() => setNightMode((prev) => !prev)}
-          className="ml-auto inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#061E49] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#041432]"
+          className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#061E49] px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#041432]"
         >
           {nightMode ? (
             <>
@@ -782,7 +781,7 @@ export default function HeroLivingRoom3D() {
           ) : (
             <>
               <Moon className="h-3.5 w-3.5 text-[#FFD599]" />
-              Warm Cove Night
+              Warm Cove
             </>
           )}
         </button>
